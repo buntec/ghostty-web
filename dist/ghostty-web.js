@@ -1,16 +1,16 @@
-var qA = /* @__PURE__ */ ((B) => (B[B.CURSOR_KEY_APPLICATION = 0] = "CURSOR_KEY_APPLICATION", B[B.KEYPAD_KEY_APPLICATION = 1] = "KEYPAD_KEY_APPLICATION", B[B.IGNORE_KEYPAD_WITH_NUMLOCK = 2] = "IGNORE_KEYPAD_WITH_NUMLOCK", B[B.ALT_ESC_PREFIX = 3] = "ALT_ESC_PREFIX", B[B.MODIFY_OTHER_KEYS_STATE_2 = 4] = "MODIFY_OTHER_KEYS_STATE_2", B[B.KITTY_KEYBOARD_FLAGS = 5] = "KITTY_KEYBOARD_FLAGS", B))(qA || {}), Cg = /* @__PURE__ */ ((B) => (B[B.RELEASE = 0] = "RELEASE", B[B.PRESS = 1] = "PRESS", B[B.REPEAT = 2] = "REPEAT", B))(Cg || {}), c = /* @__PURE__ */ ((B) => (B[B.UNIDENTIFIED = 0] = "UNIDENTIFIED", B[B.GRAVE = 1] = "GRAVE", B[B.BACKSLASH = 2] = "BACKSLASH", B[B.BRACKET_LEFT = 3] = "BRACKET_LEFT", B[B.BRACKET_RIGHT = 4] = "BRACKET_RIGHT", B[B.COMMA = 5] = "COMMA", B[B.ZERO = 6] = "ZERO", B[B.ONE = 7] = "ONE", B[B.TWO = 8] = "TWO", B[B.THREE = 9] = "THREE", B[B.FOUR = 10] = "FOUR", B[B.FIVE = 11] = "FIVE", B[B.SIX = 12] = "SIX", B[B.SEVEN = 13] = "SEVEN", B[B.EIGHT = 14] = "EIGHT", B[B.NINE = 15] = "NINE", B[B.EQUAL = 16] = "EQUAL", B[B.INTL_BACKSLASH = 17] = "INTL_BACKSLASH", B[B.INTL_RO = 18] = "INTL_RO", B[B.INTL_YEN = 19] = "INTL_YEN", B[B.A = 20] = "A", B[B.B = 21] = "B", B[B.C = 22] = "C", B[B.D = 23] = "D", B[B.E = 24] = "E", B[B.F = 25] = "F", B[B.G = 26] = "G", B[B.H = 27] = "H", B[B.I = 28] = "I", B[B.J = 29] = "J", B[B.K = 30] = "K", B[B.L = 31] = "L", B[B.M = 32] = "M", B[B.N = 33] = "N", B[B.O = 34] = "O", B[B.P = 35] = "P", B[B.Q = 36] = "Q", B[B.R = 37] = "R", B[B.S = 38] = "S", B[B.T = 39] = "T", B[B.U = 40] = "U", B[B.V = 41] = "V", B[B.W = 42] = "W", B[B.X = 43] = "X", B[B.Y = 44] = "Y", B[B.Z = 45] = "Z", B[B.MINUS = 46] = "MINUS", B[B.PERIOD = 47] = "PERIOD", B[B.QUOTE = 48] = "QUOTE", B[B.SEMICOLON = 49] = "SEMICOLON", B[B.SLASH = 50] = "SLASH", B[B.ALT_LEFT = 51] = "ALT_LEFT", B[B.ALT_RIGHT = 52] = "ALT_RIGHT", B[B.BACKSPACE = 53] = "BACKSPACE", B[B.CAPS_LOCK = 54] = "CAPS_LOCK", B[B.CONTEXT_MENU = 55] = "CONTEXT_MENU", B[B.CONTROL_LEFT = 56] = "CONTROL_LEFT", B[B.CONTROL_RIGHT = 57] = "CONTROL_RIGHT", B[B.ENTER = 58] = "ENTER", B[B.META_LEFT = 59] = "META_LEFT", B[B.META_RIGHT = 60] = "META_RIGHT", B[B.SHIFT_LEFT = 61] = "SHIFT_LEFT", B[B.SHIFT_RIGHT = 62] = "SHIFT_RIGHT", B[B.SPACE = 63] = "SPACE", B[B.TAB = 64] = "TAB", B[B.CONVERT = 65] = "CONVERT", B[B.KANA_MODE = 66] = "KANA_MODE", B[B.NON_CONVERT = 67] = "NON_CONVERT", B[B.DELETE = 68] = "DELETE", B[B.END = 69] = "END", B[B.HELP = 70] = "HELP", B[B.HOME = 71] = "HOME", B[B.INSERT = 72] = "INSERT", B[B.PAGE_DOWN = 73] = "PAGE_DOWN", B[B.PAGE_UP = 74] = "PAGE_UP", B[B.DOWN = 75] = "DOWN", B[B.LEFT = 76] = "LEFT", B[B.RIGHT = 77] = "RIGHT", B[B.UP = 78] = "UP", B[B.NUM_LOCK = 79] = "NUM_LOCK", B[B.KP_0 = 80] = "KP_0", B[B.KP_1 = 81] = "KP_1", B[B.KP_2 = 82] = "KP_2", B[B.KP_3 = 83] = "KP_3", B[B.KP_4 = 84] = "KP_4", B[B.KP_5 = 85] = "KP_5", B[B.KP_6 = 86] = "KP_6", B[B.KP_7 = 87] = "KP_7", B[B.KP_8 = 88] = "KP_8", B[B.KP_9 = 89] = "KP_9", B[B.KP_PLUS = 90] = "KP_PLUS", B[B.KP_BACKSPACE = 91] = "KP_BACKSPACE", B[B.KP_CLEAR = 92] = "KP_CLEAR", B[B.KP_CLEAR_ENTRY = 93] = "KP_CLEAR_ENTRY", B[B.KP_COMMA = 94] = "KP_COMMA", B[B.KP_PERIOD = 95] = "KP_PERIOD", B[B.KP_DIVIDE = 96] = "KP_DIVIDE", B[B.KP_ENTER = 97] = "KP_ENTER", B[B.KP_EQUAL = 98] = "KP_EQUAL", B[B.KP_MEMORY_ADD = 99] = "KP_MEMORY_ADD", B[B.KP_MEMORY_CLEAR = 100] = "KP_MEMORY_CLEAR", B[B.KP_MEMORY_RECALL = 101] = "KP_MEMORY_RECALL", B[B.KP_MEMORY_STORE = 102] = "KP_MEMORY_STORE", B[B.KP_MEMORY_SUBTRACT = 103] = "KP_MEMORY_SUBTRACT", B[B.KP_MULTIPLY = 104] = "KP_MULTIPLY", B[B.KP_PAREN_LEFT = 105] = "KP_PAREN_LEFT", B[B.KP_PAREN_RIGHT = 106] = "KP_PAREN_RIGHT", B[B.KP_MINUS = 107] = "KP_MINUS", B[B.KP_SEPARATOR = 108] = "KP_SEPARATOR", B[B.NUMPAD_UP = 109] = "NUMPAD_UP", B[B.NUMPAD_DOWN = 110] = "NUMPAD_DOWN", B[B.NUMPAD_RIGHT = 111] = "NUMPAD_RIGHT", B[B.NUMPAD_LEFT = 112] = "NUMPAD_LEFT", B[B.NUMPAD_BEGIN = 113] = "NUMPAD_BEGIN", B[B.NUMPAD_HOME = 114] = "NUMPAD_HOME", B[B.NUMPAD_END = 115] = "NUMPAD_END", B[B.NUMPAD_INSERT = 116] = "NUMPAD_INSERT", B[B.NUMPAD_DELETE = 117] = "NUMPAD_DELETE", B[B.NUMPAD_PAGE_UP = 118] = "NUMPAD_PAGE_UP", B[B.NUMPAD_PAGE_DOWN = 119] = "NUMPAD_PAGE_DOWN", B[B.ESCAPE = 120] = "ESCAPE", B[B.F1 = 121] = "F1", B[B.F2 = 122] = "F2", B[B.F3 = 123] = "F3", B[B.F4 = 124] = "F4", B[B.F5 = 125] = "F5", B[B.F6 = 126] = "F6", B[B.F7 = 127] = "F7", B[B.F8 = 128] = "F8", B[B.F9 = 129] = "F9", B[B.F10 = 130] = "F10", B[B.F11 = 131] = "F11", B[B.F12 = 132] = "F12", B[B.F13 = 133] = "F13", B[B.F14 = 134] = "F14", B[B.F15 = 135] = "F15", B[B.F16 = 136] = "F16", B[B.F17 = 137] = "F17", B[B.F18 = 138] = "F18", B[B.F19 = 139] = "F19", B[B.F20 = 140] = "F20", B[B.F21 = 141] = "F21", B[B.F22 = 142] = "F22", B[B.F23 = 143] = "F23", B[B.F24 = 144] = "F24", B[B.F25 = 145] = "F25", B[B.FN_LOCK = 146] = "FN_LOCK", B[B.PRINT_SCREEN = 147] = "PRINT_SCREEN", B[B.SCROLL_LOCK = 148] = "SCROLL_LOCK", B[B.PAUSE = 149] = "PAUSE", B[B.BROWSER_BACK = 150] = "BROWSER_BACK", B[B.BROWSER_FAVORITES = 151] = "BROWSER_FAVORITES", B[B.BROWSER_FORWARD = 152] = "BROWSER_FORWARD", B[B.BROWSER_HOME = 153] = "BROWSER_HOME", B[B.BROWSER_REFRESH = 154] = "BROWSER_REFRESH", B[B.BROWSER_SEARCH = 155] = "BROWSER_SEARCH", B[B.BROWSER_STOP = 156] = "BROWSER_STOP", B[B.EJECT = 157] = "EJECT", B[B.LAUNCH_APP_1 = 158] = "LAUNCH_APP_1", B[B.LAUNCH_APP_2 = 159] = "LAUNCH_APP_2", B[B.LAUNCH_MAIL = 160] = "LAUNCH_MAIL", B[B.MEDIA_PLAY_PAUSE = 161] = "MEDIA_PLAY_PAUSE", B[B.MEDIA_SELECT = 162] = "MEDIA_SELECT", B[B.MEDIA_STOP = 163] = "MEDIA_STOP", B[B.MEDIA_TRACK_NEXT = 164] = "MEDIA_TRACK_NEXT", B[B.MEDIA_TRACK_PREVIOUS = 165] = "MEDIA_TRACK_PREVIOUS", B[B.POWER = 166] = "POWER", B[B.SLEEP = 167] = "SLEEP", B[B.AUDIO_VOLUME_DOWN = 168] = "AUDIO_VOLUME_DOWN", B[B.AUDIO_VOLUME_MUTE = 169] = "AUDIO_VOLUME_MUTE", B[B.AUDIO_VOLUME_UP = 170] = "AUDIO_VOLUME_UP", B[B.WAKE_UP = 171] = "WAKE_UP", B[B.COPY = 172] = "COPY", B[B.CUT = 173] = "CUT", B[B.PASTE = 174] = "PASTE", B))(c || {}), f = /* @__PURE__ */ ((B) => (B[B.NONE = 0] = "NONE", B[B.SHIFT = 1] = "SHIFT", B[B.CTRL = 2] = "CTRL", B[B.ALT = 4] = "ALT", B[B.SUPER = 8] = "SUPER", B[B.CAPSLOCK = 16] = "CAPSLOCK", B[B.NUMLOCK = 32] = "NUMLOCK", B))(f || {}), GA = /* @__PURE__ */ ((B) => (B[B.NONE = 0] = "NONE", B[B.PARTIAL = 1] = "PARTIAL", B[B.FULL = 2] = "FULL", B))(GA || {}), U = /* @__PURE__ */ ((B) => (B[B.COLS = 1] = "COLS", B[B.ROWS = 2] = "ROWS", B[B.DIRTY = 3] = "DIRTY", B[B.ROW_ITERATOR = 4] = "ROW_ITERATOR", B[B.COLOR_BACKGROUND = 5] = "COLOR_BACKGROUND", B[B.COLOR_FOREGROUND = 6] = "COLOR_FOREGROUND", B[B.COLOR_CURSOR = 7] = "COLOR_CURSOR", B[B.COLOR_CURSOR_HAS_VALUE = 8] = "COLOR_CURSOR_HAS_VALUE", B[B.COLOR_PALETTE = 9] = "COLOR_PALETTE", B[B.CURSOR_VISUAL_STYLE = 10] = "CURSOR_VISUAL_STYLE", B[B.CURSOR_VISIBLE = 11] = "CURSOR_VISIBLE", B[B.CURSOR_BLINKING = 12] = "CURSOR_BLINKING", B[B.CURSOR_PASSWORD_INPUT = 13] = "CURSOR_PASSWORD_INPUT", B[B.CURSOR_VIEWPORT_HAS_VALUE = 14] = "CURSOR_VIEWPORT_HAS_VALUE", B[B.CURSOR_VIEWPORT_X = 15] = "CURSOR_VIEWPORT_X", B[B.CURSOR_VIEWPORT_Y = 16] = "CURSOR_VIEWPORT_Y", B[B.CURSOR_VIEWPORT_WIDE_TAIL = 17] = "CURSOR_VIEWPORT_WIDE_TAIL", B))(U || {}), Eg = /* @__PURE__ */ ((B) => (B[B.DIRTY = 0] = "DIRTY", B))(Eg || {}), YA = /* @__PURE__ */ ((B) => (B[B.BAR = 0] = "BAR", B[B.BLOCK = 1] = "BLOCK", B[B.UNDERLINE = 2] = "UNDERLINE", B[B.BLOCK_HOLLOW = 3] = "BLOCK_HOLLOW", B))(YA || {}), T = /* @__PURE__ */ ((B) => (B[B.COLS = 1] = "COLS", B[B.ROWS = 2] = "ROWS", B[B.CURSOR_X = 3] = "CURSOR_X", B[B.CURSOR_Y = 4] = "CURSOR_Y", B[B.CURSOR_PENDING_WRAP = 5] = "CURSOR_PENDING_WRAP", B[B.ACTIVE_SCREEN = 6] = "ACTIVE_SCREEN", B[B.CURSOR_VISIBLE = 7] = "CURSOR_VISIBLE", B[B.KITTY_KEYBOARD_FLAGS = 8] = "KITTY_KEYBOARD_FLAGS", B[B.SCROLLBAR = 9] = "SCROLLBAR", B[B.CURSOR_STYLE = 10] = "CURSOR_STYLE", B[B.MOUSE_TRACKING = 11] = "MOUSE_TRACKING", B[B.TITLE = 12] = "TITLE", B[B.PWD = 13] = "PWD", B[B.TOTAL_ROWS = 14] = "TOTAL_ROWS", B[B.SCROLLBACK_ROWS = 15] = "SCROLLBACK_ROWS", B[B.WIDTH_PX = 16] = "WIDTH_PX", B[B.HEIGHT_PX = 17] = "HEIGHT_PX", B[B.COLOR_FOREGROUND = 18] = "COLOR_FOREGROUND", B[B.COLOR_BACKGROUND = 19] = "COLOR_BACKGROUND", B[B.COLOR_CURSOR = 20] = "COLOR_CURSOR", B[B.COLOR_PALETTE = 21] = "COLOR_PALETTE", B[B.COLOR_FOREGROUND_DEFAULT = 22] = "COLOR_FOREGROUND_DEFAULT", B[B.COLOR_BACKGROUND_DEFAULT = 23] = "COLOR_BACKGROUND_DEFAULT", B[B.COLOR_CURSOR_DEFAULT = 24] = "COLOR_CURSOR_DEFAULT", B[B.COLOR_PALETTE_DEFAULT = 25] = "COLOR_PALETTE_DEFAULT", B[B.KITTY_IMAGE_STORAGE_LIMIT = 26] = "KITTY_IMAGE_STORAGE_LIMIT", B[B.KITTY_GRAPHICS = 30] = "KITTY_GRAPHICS", B))(T || {}), x = /* @__PURE__ */ ((B) => (B[B.USERDATA = 0] = "USERDATA", B[B.WRITE_PTY = 1] = "WRITE_PTY", B[B.BELL = 2] = "BELL", B[B.ENQUIRY = 3] = "ENQUIRY", B[B.XTVERSION = 4] = "XTVERSION", B[B.TITLE_CHANGED = 5] = "TITLE_CHANGED", B[B.SIZE = 6] = "SIZE", B[B.COLOR_FOREGROUND = 11] = "COLOR_FOREGROUND", B[B.COLOR_BACKGROUND = 12] = "COLOR_BACKGROUND", B[B.COLOR_CURSOR = 13] = "COLOR_CURSOR", B[B.COLOR_PALETTE = 14] = "COLOR_PALETTE", B[B.KITTY_IMAGE_STORAGE_LIMIT = 15] = "KITTY_IMAGE_STORAGE_LIMIT", B))(x || {}), ig = /* @__PURE__ */ ((B) => (B[B.USERDATA = 0] = "USERDATA", B[B.DECODE_PNG = 1] = "DECODE_PNG", B[B.LOG = 2] = "LOG", B))(ig || {}), og = /* @__PURE__ */ ((B) => (B[B.PLACEMENT_ITERATOR = 1] = "PLACEMENT_ITERATOR", B))(og || {}), SA = /* @__PURE__ */ ((B) => (B[B.IMAGE_ID = 1] = "IMAGE_ID", B[B.PLACEMENT_ID = 2] = "PLACEMENT_ID", B[B.IS_VIRTUAL = 3] = "IS_VIRTUAL", B[B.X_OFFSET = 4] = "X_OFFSET", B[B.Y_OFFSET = 5] = "Y_OFFSET", B[B.SOURCE_X = 6] = "SOURCE_X", B[B.SOURCE_Y = 7] = "SOURCE_Y", B[B.SOURCE_WIDTH = 8] = "SOURCE_WIDTH", B[B.SOURCE_HEIGHT = 9] = "SOURCE_HEIGHT", B[B.COLUMNS = 10] = "COLUMNS", B[B.ROWS = 11] = "ROWS", B[B.Z = 12] = "Z", B))(SA || {}), z = /* @__PURE__ */ ((B) => (B[B.ID = 1] = "ID", B[B.NUMBER = 2] = "NUMBER", B[B.WIDTH = 3] = "WIDTH", B[B.HEIGHT = 4] = "HEIGHT", B[B.FORMAT = 5] = "FORMAT", B[B.COMPRESSION = 6] = "COMPRESSION", B[B.DATA_PTR = 7] = "DATA_PTR", B[B.DATA_LEN = 8] = "DATA_LEN", B))(z || {}), $ = /* @__PURE__ */ ((B) => (B[B.RGB = 0] = "RGB", B[B.RGBA = 1] = "RGBA", B[B.PNG = 2] = "PNG", B[B.GRAY_ALPHA = 3] = "GRAY_ALPHA", B[B.GRAY = 4] = "GRAY", B))($ || {});
+var dA = /* @__PURE__ */ ((B) => (B[B.CURSOR_KEY_APPLICATION = 0] = "CURSOR_KEY_APPLICATION", B[B.KEYPAD_KEY_APPLICATION = 1] = "KEYPAD_KEY_APPLICATION", B[B.IGNORE_KEYPAD_WITH_NUMLOCK = 2] = "IGNORE_KEYPAD_WITH_NUMLOCK", B[B.ALT_ESC_PREFIX = 3] = "ALT_ESC_PREFIX", B[B.MODIFY_OTHER_KEYS_STATE_2 = 4] = "MODIFY_OTHER_KEYS_STATE_2", B[B.KITTY_KEYBOARD_FLAGS = 5] = "KITTY_KEYBOARD_FLAGS", B))(dA || {}), Cg = /* @__PURE__ */ ((B) => (B[B.RELEASE = 0] = "RELEASE", B[B.PRESS = 1] = "PRESS", B[B.REPEAT = 2] = "REPEAT", B))(Cg || {}), c = /* @__PURE__ */ ((B) => (B[B.UNIDENTIFIED = 0] = "UNIDENTIFIED", B[B.GRAVE = 1] = "GRAVE", B[B.BACKSLASH = 2] = "BACKSLASH", B[B.BRACKET_LEFT = 3] = "BRACKET_LEFT", B[B.BRACKET_RIGHT = 4] = "BRACKET_RIGHT", B[B.COMMA = 5] = "COMMA", B[B.ZERO = 6] = "ZERO", B[B.ONE = 7] = "ONE", B[B.TWO = 8] = "TWO", B[B.THREE = 9] = "THREE", B[B.FOUR = 10] = "FOUR", B[B.FIVE = 11] = "FIVE", B[B.SIX = 12] = "SIX", B[B.SEVEN = 13] = "SEVEN", B[B.EIGHT = 14] = "EIGHT", B[B.NINE = 15] = "NINE", B[B.EQUAL = 16] = "EQUAL", B[B.INTL_BACKSLASH = 17] = "INTL_BACKSLASH", B[B.INTL_RO = 18] = "INTL_RO", B[B.INTL_YEN = 19] = "INTL_YEN", B[B.A = 20] = "A", B[B.B = 21] = "B", B[B.C = 22] = "C", B[B.D = 23] = "D", B[B.E = 24] = "E", B[B.F = 25] = "F", B[B.G = 26] = "G", B[B.H = 27] = "H", B[B.I = 28] = "I", B[B.J = 29] = "J", B[B.K = 30] = "K", B[B.L = 31] = "L", B[B.M = 32] = "M", B[B.N = 33] = "N", B[B.O = 34] = "O", B[B.P = 35] = "P", B[B.Q = 36] = "Q", B[B.R = 37] = "R", B[B.S = 38] = "S", B[B.T = 39] = "T", B[B.U = 40] = "U", B[B.V = 41] = "V", B[B.W = 42] = "W", B[B.X = 43] = "X", B[B.Y = 44] = "Y", B[B.Z = 45] = "Z", B[B.MINUS = 46] = "MINUS", B[B.PERIOD = 47] = "PERIOD", B[B.QUOTE = 48] = "QUOTE", B[B.SEMICOLON = 49] = "SEMICOLON", B[B.SLASH = 50] = "SLASH", B[B.ALT_LEFT = 51] = "ALT_LEFT", B[B.ALT_RIGHT = 52] = "ALT_RIGHT", B[B.BACKSPACE = 53] = "BACKSPACE", B[B.CAPS_LOCK = 54] = "CAPS_LOCK", B[B.CONTEXT_MENU = 55] = "CONTEXT_MENU", B[B.CONTROL_LEFT = 56] = "CONTROL_LEFT", B[B.CONTROL_RIGHT = 57] = "CONTROL_RIGHT", B[B.ENTER = 58] = "ENTER", B[B.META_LEFT = 59] = "META_LEFT", B[B.META_RIGHT = 60] = "META_RIGHT", B[B.SHIFT_LEFT = 61] = "SHIFT_LEFT", B[B.SHIFT_RIGHT = 62] = "SHIFT_RIGHT", B[B.SPACE = 63] = "SPACE", B[B.TAB = 64] = "TAB", B[B.CONVERT = 65] = "CONVERT", B[B.KANA_MODE = 66] = "KANA_MODE", B[B.NON_CONVERT = 67] = "NON_CONVERT", B[B.DELETE = 68] = "DELETE", B[B.END = 69] = "END", B[B.HELP = 70] = "HELP", B[B.HOME = 71] = "HOME", B[B.INSERT = 72] = "INSERT", B[B.PAGE_DOWN = 73] = "PAGE_DOWN", B[B.PAGE_UP = 74] = "PAGE_UP", B[B.DOWN = 75] = "DOWN", B[B.LEFT = 76] = "LEFT", B[B.RIGHT = 77] = "RIGHT", B[B.UP = 78] = "UP", B[B.NUM_LOCK = 79] = "NUM_LOCK", B[B.KP_0 = 80] = "KP_0", B[B.KP_1 = 81] = "KP_1", B[B.KP_2 = 82] = "KP_2", B[B.KP_3 = 83] = "KP_3", B[B.KP_4 = 84] = "KP_4", B[B.KP_5 = 85] = "KP_5", B[B.KP_6 = 86] = "KP_6", B[B.KP_7 = 87] = "KP_7", B[B.KP_8 = 88] = "KP_8", B[B.KP_9 = 89] = "KP_9", B[B.KP_PLUS = 90] = "KP_PLUS", B[B.KP_BACKSPACE = 91] = "KP_BACKSPACE", B[B.KP_CLEAR = 92] = "KP_CLEAR", B[B.KP_CLEAR_ENTRY = 93] = "KP_CLEAR_ENTRY", B[B.KP_COMMA = 94] = "KP_COMMA", B[B.KP_PERIOD = 95] = "KP_PERIOD", B[B.KP_DIVIDE = 96] = "KP_DIVIDE", B[B.KP_ENTER = 97] = "KP_ENTER", B[B.KP_EQUAL = 98] = "KP_EQUAL", B[B.KP_MEMORY_ADD = 99] = "KP_MEMORY_ADD", B[B.KP_MEMORY_CLEAR = 100] = "KP_MEMORY_CLEAR", B[B.KP_MEMORY_RECALL = 101] = "KP_MEMORY_RECALL", B[B.KP_MEMORY_STORE = 102] = "KP_MEMORY_STORE", B[B.KP_MEMORY_SUBTRACT = 103] = "KP_MEMORY_SUBTRACT", B[B.KP_MULTIPLY = 104] = "KP_MULTIPLY", B[B.KP_PAREN_LEFT = 105] = "KP_PAREN_LEFT", B[B.KP_PAREN_RIGHT = 106] = "KP_PAREN_RIGHT", B[B.KP_MINUS = 107] = "KP_MINUS", B[B.KP_SEPARATOR = 108] = "KP_SEPARATOR", B[B.NUMPAD_UP = 109] = "NUMPAD_UP", B[B.NUMPAD_DOWN = 110] = "NUMPAD_DOWN", B[B.NUMPAD_RIGHT = 111] = "NUMPAD_RIGHT", B[B.NUMPAD_LEFT = 112] = "NUMPAD_LEFT", B[B.NUMPAD_BEGIN = 113] = "NUMPAD_BEGIN", B[B.NUMPAD_HOME = 114] = "NUMPAD_HOME", B[B.NUMPAD_END = 115] = "NUMPAD_END", B[B.NUMPAD_INSERT = 116] = "NUMPAD_INSERT", B[B.NUMPAD_DELETE = 117] = "NUMPAD_DELETE", B[B.NUMPAD_PAGE_UP = 118] = "NUMPAD_PAGE_UP", B[B.NUMPAD_PAGE_DOWN = 119] = "NUMPAD_PAGE_DOWN", B[B.ESCAPE = 120] = "ESCAPE", B[B.F1 = 121] = "F1", B[B.F2 = 122] = "F2", B[B.F3 = 123] = "F3", B[B.F4 = 124] = "F4", B[B.F5 = 125] = "F5", B[B.F6 = 126] = "F6", B[B.F7 = 127] = "F7", B[B.F8 = 128] = "F8", B[B.F9 = 129] = "F9", B[B.F10 = 130] = "F10", B[B.F11 = 131] = "F11", B[B.F12 = 132] = "F12", B[B.F13 = 133] = "F13", B[B.F14 = 134] = "F14", B[B.F15 = 135] = "F15", B[B.F16 = 136] = "F16", B[B.F17 = 137] = "F17", B[B.F18 = 138] = "F18", B[B.F19 = 139] = "F19", B[B.F20 = 140] = "F20", B[B.F21 = 141] = "F21", B[B.F22 = 142] = "F22", B[B.F23 = 143] = "F23", B[B.F24 = 144] = "F24", B[B.F25 = 145] = "F25", B[B.FN_LOCK = 146] = "FN_LOCK", B[B.PRINT_SCREEN = 147] = "PRINT_SCREEN", B[B.SCROLL_LOCK = 148] = "SCROLL_LOCK", B[B.PAUSE = 149] = "PAUSE", B[B.BROWSER_BACK = 150] = "BROWSER_BACK", B[B.BROWSER_FAVORITES = 151] = "BROWSER_FAVORITES", B[B.BROWSER_FORWARD = 152] = "BROWSER_FORWARD", B[B.BROWSER_HOME = 153] = "BROWSER_HOME", B[B.BROWSER_REFRESH = 154] = "BROWSER_REFRESH", B[B.BROWSER_SEARCH = 155] = "BROWSER_SEARCH", B[B.BROWSER_STOP = 156] = "BROWSER_STOP", B[B.EJECT = 157] = "EJECT", B[B.LAUNCH_APP_1 = 158] = "LAUNCH_APP_1", B[B.LAUNCH_APP_2 = 159] = "LAUNCH_APP_2", B[B.LAUNCH_MAIL = 160] = "LAUNCH_MAIL", B[B.MEDIA_PLAY_PAUSE = 161] = "MEDIA_PLAY_PAUSE", B[B.MEDIA_SELECT = 162] = "MEDIA_SELECT", B[B.MEDIA_STOP = 163] = "MEDIA_STOP", B[B.MEDIA_TRACK_NEXT = 164] = "MEDIA_TRACK_NEXT", B[B.MEDIA_TRACK_PREVIOUS = 165] = "MEDIA_TRACK_PREVIOUS", B[B.POWER = 166] = "POWER", B[B.SLEEP = 167] = "SLEEP", B[B.AUDIO_VOLUME_DOWN = 168] = "AUDIO_VOLUME_DOWN", B[B.AUDIO_VOLUME_MUTE = 169] = "AUDIO_VOLUME_MUTE", B[B.AUDIO_VOLUME_UP = 170] = "AUDIO_VOLUME_UP", B[B.WAKE_UP = 171] = "WAKE_UP", B[B.COPY = 172] = "COPY", B[B.CUT = 173] = "CUT", B[B.PASTE = 174] = "PASTE", B))(c || {}), f = /* @__PURE__ */ ((B) => (B[B.NONE = 0] = "NONE", B[B.SHIFT = 1] = "SHIFT", B[B.CTRL = 2] = "CTRL", B[B.ALT = 4] = "ALT", B[B.SUPER = 8] = "SUPER", B[B.CAPSLOCK = 16] = "CAPSLOCK", B[B.NUMLOCK = 32] = "NUMLOCK", B))(f || {}), aA = /* @__PURE__ */ ((B) => (B[B.NONE = 0] = "NONE", B[B.PARTIAL = 1] = "PARTIAL", B[B.FULL = 2] = "FULL", B))(aA || {}), U = /* @__PURE__ */ ((B) => (B[B.COLS = 1] = "COLS", B[B.ROWS = 2] = "ROWS", B[B.DIRTY = 3] = "DIRTY", B[B.ROW_ITERATOR = 4] = "ROW_ITERATOR", B[B.COLOR_BACKGROUND = 5] = "COLOR_BACKGROUND", B[B.COLOR_FOREGROUND = 6] = "COLOR_FOREGROUND", B[B.COLOR_CURSOR = 7] = "COLOR_CURSOR", B[B.COLOR_CURSOR_HAS_VALUE = 8] = "COLOR_CURSOR_HAS_VALUE", B[B.COLOR_PALETTE = 9] = "COLOR_PALETTE", B[B.CURSOR_VISUAL_STYLE = 10] = "CURSOR_VISUAL_STYLE", B[B.CURSOR_VISIBLE = 11] = "CURSOR_VISIBLE", B[B.CURSOR_BLINKING = 12] = "CURSOR_BLINKING", B[B.CURSOR_PASSWORD_INPUT = 13] = "CURSOR_PASSWORD_INPUT", B[B.CURSOR_VIEWPORT_HAS_VALUE = 14] = "CURSOR_VIEWPORT_HAS_VALUE", B[B.CURSOR_VIEWPORT_X = 15] = "CURSOR_VIEWPORT_X", B[B.CURSOR_VIEWPORT_Y = 16] = "CURSOR_VIEWPORT_Y", B[B.CURSOR_VIEWPORT_WIDE_TAIL = 17] = "CURSOR_VIEWPORT_WIDE_TAIL", B))(U || {}), Eg = /* @__PURE__ */ ((B) => (B[B.DIRTY = 0] = "DIRTY", B))(Eg || {}), SA = /* @__PURE__ */ ((B) => (B[B.BAR = 0] = "BAR", B[B.BLOCK = 1] = "BLOCK", B[B.UNDERLINE = 2] = "UNDERLINE", B[B.BLOCK_HOLLOW = 3] = "BLOCK_HOLLOW", B))(SA || {}), T = /* @__PURE__ */ ((B) => (B[B.COLS = 1] = "COLS", B[B.ROWS = 2] = "ROWS", B[B.CURSOR_X = 3] = "CURSOR_X", B[B.CURSOR_Y = 4] = "CURSOR_Y", B[B.CURSOR_PENDING_WRAP = 5] = "CURSOR_PENDING_WRAP", B[B.ACTIVE_SCREEN = 6] = "ACTIVE_SCREEN", B[B.CURSOR_VISIBLE = 7] = "CURSOR_VISIBLE", B[B.KITTY_KEYBOARD_FLAGS = 8] = "KITTY_KEYBOARD_FLAGS", B[B.SCROLLBAR = 9] = "SCROLLBAR", B[B.CURSOR_STYLE = 10] = "CURSOR_STYLE", B[B.MOUSE_TRACKING = 11] = "MOUSE_TRACKING", B[B.TITLE = 12] = "TITLE", B[B.PWD = 13] = "PWD", B[B.TOTAL_ROWS = 14] = "TOTAL_ROWS", B[B.SCROLLBACK_ROWS = 15] = "SCROLLBACK_ROWS", B[B.WIDTH_PX = 16] = "WIDTH_PX", B[B.HEIGHT_PX = 17] = "HEIGHT_PX", B[B.COLOR_FOREGROUND = 18] = "COLOR_FOREGROUND", B[B.COLOR_BACKGROUND = 19] = "COLOR_BACKGROUND", B[B.COLOR_CURSOR = 20] = "COLOR_CURSOR", B[B.COLOR_PALETTE = 21] = "COLOR_PALETTE", B[B.COLOR_FOREGROUND_DEFAULT = 22] = "COLOR_FOREGROUND_DEFAULT", B[B.COLOR_BACKGROUND_DEFAULT = 23] = "COLOR_BACKGROUND_DEFAULT", B[B.COLOR_CURSOR_DEFAULT = 24] = "COLOR_CURSOR_DEFAULT", B[B.COLOR_PALETTE_DEFAULT = 25] = "COLOR_PALETTE_DEFAULT", B[B.KITTY_IMAGE_STORAGE_LIMIT = 26] = "KITTY_IMAGE_STORAGE_LIMIT", B[B.KITTY_GRAPHICS = 30] = "KITTY_GRAPHICS", B))(T || {}), x = /* @__PURE__ */ ((B) => (B[B.USERDATA = 0] = "USERDATA", B[B.WRITE_PTY = 1] = "WRITE_PTY", B[B.BELL = 2] = "BELL", B[B.ENQUIRY = 3] = "ENQUIRY", B[B.XTVERSION = 4] = "XTVERSION", B[B.TITLE_CHANGED = 5] = "TITLE_CHANGED", B[B.SIZE = 6] = "SIZE", B[B.COLOR_FOREGROUND = 11] = "COLOR_FOREGROUND", B[B.COLOR_BACKGROUND = 12] = "COLOR_BACKGROUND", B[B.COLOR_CURSOR = 13] = "COLOR_CURSOR", B[B.COLOR_PALETTE = 14] = "COLOR_PALETTE", B[B.KITTY_IMAGE_STORAGE_LIMIT = 15] = "KITTY_IMAGE_STORAGE_LIMIT", B))(x || {}), ig = /* @__PURE__ */ ((B) => (B[B.USERDATA = 0] = "USERDATA", B[B.DECODE_PNG = 1] = "DECODE_PNG", B[B.LOG = 2] = "LOG", B))(ig || {}), og = /* @__PURE__ */ ((B) => (B[B.PLACEMENT_ITERATOR = 1] = "PLACEMENT_ITERATOR", B))(og || {}), RA = /* @__PURE__ */ ((B) => (B[B.IMAGE_ID = 1] = "IMAGE_ID", B[B.PLACEMENT_ID = 2] = "PLACEMENT_ID", B[B.IS_VIRTUAL = 3] = "IS_VIRTUAL", B[B.X_OFFSET = 4] = "X_OFFSET", B[B.Y_OFFSET = 5] = "Y_OFFSET", B[B.SOURCE_X = 6] = "SOURCE_X", B[B.SOURCE_Y = 7] = "SOURCE_Y", B[B.SOURCE_WIDTH = 8] = "SOURCE_WIDTH", B[B.SOURCE_HEIGHT = 9] = "SOURCE_HEIGHT", B[B.COLUMNS = 10] = "COLUMNS", B[B.ROWS = 11] = "ROWS", B[B.Z = 12] = "Z", B))(RA || {}), z = /* @__PURE__ */ ((B) => (B[B.ID = 1] = "ID", B[B.NUMBER = 2] = "NUMBER", B[B.WIDTH = 3] = "WIDTH", B[B.HEIGHT = 4] = "HEIGHT", B[B.FORMAT = 5] = "FORMAT", B[B.COMPRESSION = 6] = "COMPRESSION", B[B.DATA_PTR = 7] = "DATA_PTR", B[B.DATA_LEN = 8] = "DATA_LEN", B))(z || {}), $ = /* @__PURE__ */ ((B) => (B[B.RGB = 0] = "RGB", B[B.RGBA = 1] = "RGBA", B[B.PNG = 2] = "PNG", B[B.GRAY_ALPHA = 3] = "GRAY_ALPHA", B[B.GRAY = 4] = "GRAY", B))($ || {});
 const V = 48;
-var Dg = /* @__PURE__ */ ((B) => (B[B.PRIMARY = 0] = "PRIMARY", B[B.ALTERNATE = 1] = "ALTERNATE", B))(Dg || {}), j = /* @__PURE__ */ ((B) => (B[B.DIRTY = 1] = "DIRTY", B[B.RAW = 2] = "RAW", B[B.CELLS = 3] = "CELLS", B))(j || {}), wg = /* @__PURE__ */ ((B) => (B[B.DIRTY = 0] = "DIRTY", B))(wg || {}), p = /* @__PURE__ */ ((B) => (B[B.RAW = 1] = "RAW", B[B.STYLE = 2] = "STYLE", B[B.GRAPHEMES_LEN = 3] = "GRAPHEMES_LEN", B[B.GRAPHEMES_BUF = 4] = "GRAPHEMES_BUF", B[B.BG_COLOR = 5] = "BG_COLOR", B[B.FG_COLOR = 6] = "FG_COLOR", B))(p || {}), RA = /* @__PURE__ */ ((B) => (B[B.WRAP = 1] = "WRAP", B[B.WRAP_CONTINUATION = 2] = "WRAP_CONTINUATION", B[B.GRAPHEME = 3] = "GRAPHEME", B[B.STYLED = 4] = "STYLED", B[B.HYPERLINK = 5] = "HYPERLINK", B))(RA || {}), AA = /* @__PURE__ */ ((B) => (B[B.ACTIVE = 0] = "ACTIVE", B[B.VIEWPORT = 1] = "VIEWPORT", B[B.SCREEN = 2] = "SCREEN", B[B.HISTORY = 3] = "HISTORY", B))(AA || {}), P = /* @__PURE__ */ ((B) => (B[B.CODEPOINT = 1] = "CODEPOINT", B[B.CONTENT_TAG = 2] = "CONTENT_TAG", B[B.WIDE = 3] = "WIDE", B[B.HAS_TEXT = 4] = "HAS_TEXT", B[B.HAS_STYLING = 5] = "HAS_STYLING", B[B.STYLE_ID = 6] = "STYLE_ID", B[B.HAS_HYPERLINK = 7] = "HAS_HYPERLINK", B[B.PROTECTED = 8] = "PROTECTED", B[B.SEMANTIC_CONTENT = 9] = "SEMANTIC_CONTENT", B[B.COLOR_PALETTE = 10] = "COLOR_PALETTE", B[B.COLOR_RGB = 11] = "COLOR_RGB", B))(P || {}), Z = /* @__PURE__ */ ((B) => (B[B.NARROW = 0] = "NARROW", B[B.WIDE = 1] = "WIDE", B[B.SPACER_TAIL = 2] = "SPACER_TAIL", B[B.SPACER_HEAD = 3] = "SPACER_HEAD", B))(Z || {});
-function OA(B, A) {
+var Dg = /* @__PURE__ */ ((B) => (B[B.PRIMARY = 0] = "PRIMARY", B[B.ALTERNATE = 1] = "ALTERNATE", B))(Dg || {}), j = /* @__PURE__ */ ((B) => (B[B.DIRTY = 1] = "DIRTY", B[B.RAW = 2] = "RAW", B[B.CELLS = 3] = "CELLS", B))(j || {}), wg = /* @__PURE__ */ ((B) => (B[B.DIRTY = 0] = "DIRTY", B))(wg || {}), p = /* @__PURE__ */ ((B) => (B[B.RAW = 1] = "RAW", B[B.STYLE = 2] = "STYLE", B[B.GRAPHEMES_LEN = 3] = "GRAPHEMES_LEN", B[B.GRAPHEMES_BUF = 4] = "GRAPHEMES_BUF", B[B.BG_COLOR = 5] = "BG_COLOR", B[B.FG_COLOR = 6] = "FG_COLOR", B))(p || {}), LA = /* @__PURE__ */ ((B) => (B[B.WRAP = 1] = "WRAP", B[B.WRAP_CONTINUATION = 2] = "WRAP_CONTINUATION", B[B.GRAPHEME = 3] = "GRAPHEME", B[B.STYLED = 4] = "STYLED", B[B.HYPERLINK = 5] = "HYPERLINK", B))(LA || {}), AA = /* @__PURE__ */ ((B) => (B[B.ACTIVE = 0] = "ACTIVE", B[B.VIEWPORT = 1] = "VIEWPORT", B[B.SCREEN = 2] = "SCREEN", B[B.HISTORY = 3] = "HISTORY", B))(AA || {}), P = /* @__PURE__ */ ((B) => (B[B.CODEPOINT = 1] = "CODEPOINT", B[B.CONTENT_TAG = 2] = "CONTENT_TAG", B[B.WIDE = 3] = "WIDE", B[B.HAS_TEXT = 4] = "HAS_TEXT", B[B.HAS_STYLING = 5] = "HAS_STYLING", B[B.STYLE_ID = 6] = "STYLE_ID", B[B.HAS_HYPERLINK = 7] = "HAS_HYPERLINK", B[B.PROTECTED = 8] = "PROTECTED", B[B.SEMANTIC_CONTENT = 9] = "SEMANTIC_CONTENT", B[B.COLOR_PALETTE = 10] = "COLOR_PALETTE", B[B.COLOR_RGB = 11] = "COLOR_RGB", B))(P || {}), Z = /* @__PURE__ */ ((B) => (B[B.NARROW = 0] = "NARROW", B[B.WIDE = 1] = "WIDE", B[B.SPACER_TAIL = 2] = "SPACER_TAIL", B[B.SPACER_HEAD = 3] = "SPACER_HEAD", B))(Z || {});
+function xA(B, A) {
   return B & 32767 | (A ? 32768 : 0);
 }
-const xA = 80;
+const bA = 80;
 var Y = /* @__PURE__ */ ((B) => (B[B.BOLD = 1] = "BOLD", B[B.ITALIC = 2] = "ITALIC", B[B.UNDERLINE = 4] = "UNDERLINE", B[B.STRIKETHROUGH = 8] = "STRIKETHROUGH", B[B.INVERSE = 16] = "INVERSE", B[B.INVISIBLE = 32] = "INVISIBLE", B[B.BLINK = 64] = "BLINK", B[B.FAINT = 128] = "FAINT", B))(Y || {});
 function Ug(B) {
   const A = Kg(B, q.__wbindgen_malloc), g = tg, I = q.decode(A, g);
   if (I[2])
-    throw mA(I[1]);
-  return mA(I[0]);
+    throw uA(I[1]);
+  return uA(I[0]);
 }
 function lg() {
   return {
@@ -18,7 +18,7 @@ function lg() {
     "./png_bg.js": {
       __proto__: null,
       __wbg___wbindgen_throw_6b64449b9b9ed33c: function(B, A) {
-        throw new Error(bA(B, A));
+        throw new Error(mA(B, A));
       },
       __wbg_new_682678e2f47e32bc: function() {
         return new Array();
@@ -36,7 +36,7 @@ function lg() {
         return B;
       },
       __wbindgen_cast_0000000000000002: function(B, A) {
-        return bA(B, A);
+        return mA(B, A);
       },
       __wbindgen_init_externref_table: function() {
         const B = q.__wbindgen_externrefs, A = B.grow(4);
@@ -46,7 +46,7 @@ function lg() {
   };
 }
 typeof FinalizationRegistry > "u" || new FinalizationRegistry((B) => q.__wbg_decoderesult_free(B >>> 0, 1));
-function bA(B, A) {
+function mA(B, A) {
   return B = B >>> 0, dg(B, A);
 }
 let gA = null;
@@ -57,22 +57,22 @@ function Kg(B, A) {
   const g = A(B.length * 1, 1) >>> 0;
   return sg().set(B, g / 1), tg = B.length, g;
 }
-function mA(B) {
+function uA(B) {
   const A = q.__wbindgen_externrefs.get(B);
   return q.__externref_table_dealloc(B), A;
 }
-let aA = new TextDecoder("utf-8", {
+let cA = new TextDecoder("utf-8", {
   ignoreBOM: !0,
   fatal: !0
 });
-aA.decode();
+cA.decode();
 const qg = 2146435072;
-let kA = 0;
+let MA = 0;
 function dg(B, A) {
-  return kA += A, kA >= qg && (aA = new TextDecoder("utf-8", {
+  return MA += A, MA >= qg && (cA = new TextDecoder("utf-8", {
     ignoreBOM: !0,
     fatal: !0
-  }), aA.decode(), kA = A), aA.decode(sg().subarray(B, B + A));
+  }), cA.decode(), MA = A), cA.decode(sg().subarray(B, B + A));
 }
 let tg = 0, q;
 function fg(B, A) {
@@ -91,9 +91,9 @@ var Og = Uint8Array.from(
   ),
   (B) => B.charCodeAt(0)
 ).buffer;
-let uA = !1;
+let TA = !1;
 function xg() {
-  uA || (pg({ module: new WebAssembly.Module(Og) }), uA = !0);
+  TA || (pg({ module: new WebAssembly.Module(Og) }), TA = !0);
 }
 function bg(B) {
   xg();
@@ -331,10 +331,10 @@ const ug = new Uint8Array([
   2,
   11
 ]);
-let MA = null;
+let FA = null;
 function Tg(B, A, g) {
-  MA || (MA = new WebAssembly.Module(ug));
-  const I = new WebAssembly.Instance(MA, {
+  FA || (FA = new WebAssembly.Module(ug));
+  const I = new WebAssembly.Instance(FA, {
     env: {
       write_pty_cb: B,
       size_cb: A,
@@ -501,7 +501,7 @@ class Zg {
     }
   }
   setKittyFlags(A) {
-    this.setOption(qA.KITTY_KEYBOARD_FLAGS, A);
+    this.setOption(dA.KITTY_KEYBOARD_FLAGS, A);
   }
   encode(A) {
     const g = this.exports.ghostty_wasm_alloc_opaque();
@@ -547,7 +547,7 @@ class Zg {
     this.encoder && (this.exports.ghostty_key_encoder_free(this.encoder), this.encoder = 0);
   }
 }
-const eg = class LA {
+const eg = class UA {
   constructor(A, g, I = 80, Q = 24, C) {
     this.renderHandle = 0, this.rowIter = 0, this.rowCells = 0, this.cellPool = [], this.cellWidthPx = 0, this.cellHeightPx = 0, this.rowDirtyCache = null, this.rowWrapCache = null, this.pendingResponses = [], this.exports = A, this.memory = g, this._cols = I, this._rows = Q;
     const E = 8, i = this.exports.ghostty_wasm_alloc_u8_array(E);
@@ -569,7 +569,7 @@ const eg = class LA {
     if (!this.handle)
       throw new Error("Failed to create terminal");
     try {
-      this.installCallbacks(), C && this.applyConfig(C), this.exports.ghostty_terminal_mode_set(this.handle, OA(2027, !1), !0), this.setKittyImageStorageLimit(64 * 1024 * 1024), this.renderHandle = this.allocOpaqueOrFail(
+      this.installCallbacks(), C && this.applyConfig(C), this.exports.ghostty_terminal_mode_set(this.handle, xA(2027, !1), !0), this.setKittyImageStorageLimit(64 * 1024 * 1024), this.renderHandle = this.allocOpaqueOrFail(
         "ghostty_render_state_new",
         (D) => this.exports.ghostty_render_state_new(0, D)
       ), this.rowIter = this.allocOpaqueOrFail(
@@ -857,7 +857,7 @@ const eg = class LA {
         for (; this.exports.ghostty_kitty_graphics_placement_next(Q); ) {
           this.exports.ghostty_kitty_graphics_placement_get(
             Q,
-            SA.IMAGE_ID,
+            RA.IMAGE_ID,
             i
           );
           const D = new DataView(this.memory.buffer).getUint32(i, !0), s = this.exports.ghostty_kitty_graphics_image(A, D);
@@ -874,7 +874,7 @@ const eg = class LA {
             continue;
           this.exports.ghostty_kitty_graphics_placement_get(
             Q,
-            SA.IS_VIRTUAL,
+            RA.IS_VIRTUAL,
             i
             // reuse the 4-byte slot; the value is a bool but written as u8
           );
@@ -964,12 +964,12 @@ const eg = class LA {
     const g = this.exports.ghostty_terminal_set_colors;
     if (!g)
       return;
-    const I = this.exports.ghostty_wasm_alloc_u8_array(xA);
+    const I = this.exports.ghostty_wasm_alloc_u8_array(bA);
     if (I !== 0)
       try {
         this.writeConfigToPtr(I, A), g(this.handle, I);
       } finally {
-        this.exports.ghostty_wasm_free_u8_array(I, xA);
+        this.exports.ghostty_wasm_free_u8_array(I, bA);
       }
   }
   /**
@@ -1019,7 +1019,7 @@ const eg = class LA {
    */
   getCursor() {
     this.update();
-    const A = this.rsGetU8(U.CURSOR_VIEWPORT_HAS_VALUE) !== 0, g = this.rsGetU8(U.CURSOR_VISIBLE) !== 0, I = this.rsGetU8(U.CURSOR_BLINKING) !== 0, Q = this.rsGetU32(U.CURSOR_VISUAL_STYLE), C = A ? this.rsGetU16(U.CURSOR_VIEWPORT_X) : -1, E = A ? this.rsGetU16(U.CURSOR_VIEWPORT_Y) : -1, i = Q === YA.BAR ? "bar" : Q === YA.UNDERLINE ? "underline" : "block";
+    const A = this.rsGetU8(U.CURSOR_VIEWPORT_HAS_VALUE) !== 0, g = this.rsGetU8(U.CURSOR_VISIBLE) !== 0, I = this.rsGetU8(U.CURSOR_BLINKING) !== 0, Q = this.rsGetU32(U.CURSOR_VISUAL_STYLE), C = A ? this.rsGetU16(U.CURSOR_VIEWPORT_X) : -1, E = A ? this.rsGetU16(U.CURSOR_VIEWPORT_Y) : -1, i = Q === SA.BAR ? "bar" : Q === SA.UNDERLINE ? "underline" : "block";
     return {
       x: Math.max(0, C),
       y: Math.max(0, E),
@@ -1086,7 +1086,7 @@ const eg = class LA {
         const i = new DataView(this.memory.buffer);
         this.exports.ghostty_render_state_row_get(this.rowIter, j.DIRTY, I), A[E] = i.getUint8(I) !== 0, this.exports.ghostty_render_state_row_get(this.rowIter, j.RAW, Q);
         const o = new DataView(this.memory.buffer).getBigUint64(Q, !0);
-        this.exports.ghostty_row_get(o, RA.WRAP_CONTINUATION, C), g[E] = new DataView(this.memory.buffer).getUint8(C) !== 0, E++;
+        this.exports.ghostty_row_get(o, LA.WRAP_CONTINUATION, C), g[E] = new DataView(this.memory.buffer).getUint8(C) !== 0, E++;
       }
     } finally {
       this.exports.ghostty_wasm_free_u8(I), this.exports.ghostty_wasm_free_u8_array(Q, 8), this.exports.ghostty_wasm_free_u8(C);
@@ -1104,7 +1104,7 @@ const eg = class LA {
    */
   markClean() {
     const A = this.exports.ghostty_wasm_alloc_u8_array(4);
-    new DataView(this.memory.buffer).setUint32(A, GA.NONE, !0), this.exports.ghostty_render_state_set(this.renderHandle, Eg.DIRTY, A), this.exports.ghostty_wasm_free_u8_array(A, 4), this.populateHandle(
+    new DataView(this.memory.buffer).setUint32(A, aA.NONE, !0), this.exports.ghostty_render_state_set(this.renderHandle, Eg.DIRTY, A), this.exports.ghostty_wasm_free_u8_array(A, 4), this.populateHandle(
       (I) => this.exports.ghostty_render_state_get(this.renderHandle, U.ROW_ITERATOR, I),
       this.rowIter
     );
@@ -1154,7 +1154,7 @@ const eg = class LA {
       for (; t < this._rows && this.exports.ghostty_render_state_row_iterator_next(this.rowIter); ) {
         this.exports.ghostty_render_state_row_get(this.rowIter, j.DIRTY, Q), s[t] = new DataView(this.memory.buffer).getUint8(Q) !== 0, this.exports.ghostty_render_state_row_get(this.rowIter, j.RAW, C);
         const e = new DataView(this.memory.buffer).getBigUint64(C, !0);
-        this.exports.ghostty_row_get(e, RA.WRAP_CONTINUATION, E), w[t] = new DataView(this.memory.buffer).getUint8(E) !== 0, this.populateHandle(
+        this.exports.ghostty_row_get(e, LA.WRAP_CONTINUATION, E), w[t] = new DataView(this.memory.buffer).getUint8(E) !== 0, this.populateHandle(
           (G) => this.exports.ghostty_render_state_row_get(this.rowIter, j.CELLS, G),
           this.rowCells
         );
@@ -1252,14 +1252,14 @@ const eg = class LA {
   }
   /** For compatibility with old API */
   isDirty() {
-    return this.update() !== GA.NONE;
+    return this.update() !== aA.NONE;
   }
   /**
    * Check if a full redraw is needed (screen change, resize, etc.)
    * Note: This calls update() to ensure fresh state. Safe to call multiple times.
    */
   needsFullRedraw() {
-    return this.update() === GA.FULL;
+    return this.update() === aA.FULL;
   }
   /** Mark render state as clean after rendering */
   clearDirty() {
@@ -1485,7 +1485,7 @@ const eg = class LA {
    */
   installCallbacks() {
     const A = this.exports.__indirect_function_table;
-    let g = LA.callbackRegistries.get(A);
+    let g = UA.callbackRegistries.get(A);
     if (!g) {
       const I = /* @__PURE__ */ new Map(), Q = (G, N, F, H) => {
         const M = I.get(G);
@@ -1519,7 +1519,7 @@ const eg = class LA {
       const e = A.grow(1);
       A.set(e, s);
       const a = A.grow(1);
-      A.set(a, w), g = { writePtyIndex: t, sizeIndex: e, decodePngIndex: a, instancesByHandle: I }, LA.callbackRegistries.set(A, g), this.exports.ghostty_sys_set(ig.DECODE_PNG, a);
+      A.set(a, w), g = { writePtyIndex: t, sizeIndex: e, decodePngIndex: a, instancesByHandle: I }, UA.callbackRegistries.set(A, g), this.exports.ghostty_sys_set(ig.DECODE_PNG, a);
     }
     g.instancesByHandle.set(this.handle, this), this.callbackRegistry = g, this.exports.ghostty_terminal_set(
       this.handle,
@@ -1533,7 +1533,7 @@ const eg = class LA {
    * @param isAnsi True for ANSI modes, false for DEC modes (default: false)
    */
   getMode(A, g = !1) {
-    const I = OA(A, g), Q = this.exports.ghostty_wasm_alloc_u8();
+    const I = xA(A, g), Q = this.exports.ghostty_wasm_alloc_u8();
     if (Q === 0)
       return !1;
     try {
@@ -1690,10 +1690,10 @@ class Wg {
     return A ? A.isAlternateScreen() ? this.alternate : this.normal : this.normal;
   }
   get normal() {
-    return this._normalBuffer || (this._normalBuffer = new TA(this.terminal, "normal")), this._normalBuffer;
+    return this._normalBuffer || (this._normalBuffer = new jA(this.terminal, "normal")), this._normalBuffer;
   }
   get alternate() {
-    return this._alternateBuffer || (this._alternateBuffer = new TA(this.terminal, "alternate")), this._alternateBuffer;
+    return this._alternateBuffer || (this._alternateBuffer = new jA(this.terminal, "alternate")), this._alternateBuffer;
   }
   get onBufferChange() {
     return this.bufferChangeEmitter.event;
@@ -1706,7 +1706,7 @@ class Wg {
     this.bufferChangeEmitter.fire(A);
   }
 }
-class TA {
+class jA {
   constructor(A, g) {
     this.terminal = A, this.bufferType = g;
     const I = {
@@ -1724,7 +1724,7 @@ class TA {
       hyperlink_id: 0,
       grapheme_len: 0
     };
-    this.nullCell = new UA(I, 0);
+    this.nullCell = new lA(I, 0);
   }
   get type() {
     return this.bufferType;
@@ -1780,7 +1780,7 @@ class vg {
   }
   getCell(A) {
     if (!(A < 0 || A >= this._length))
-      return A >= this.cells.length ? new UA(
+      return A >= this.cells.length ? new lA(
         {
           codepoint: 0,
           fg_r: 0,
@@ -1797,7 +1797,7 @@ class vg {
           grapheme_len: 0
         },
         A
-      ) : new UA(this.cells[A], A);
+      ) : new lA(this.cells[A], A);
   }
   translateToString(A = !1, g = 0, I = this._length) {
     const Q = Math.max(0, Math.min(g, this._length)), C = Math.max(Q, Math.min(I, this._length));
@@ -1812,7 +1812,7 @@ class vg {
     return A && (E = E.trimEnd()), E;
   }
 }
-class UA {
+class lA {
   constructor(A, g) {
     this.cell = A, this.x = g;
   }
@@ -2180,7 +2180,7 @@ const zg = {
     try {
       if (this.getModeCallback) {
         const D = this.getModeCallback(1);
-        this.encoder.setOption(qA.CURSOR_KEY_APPLICATION, D);
+        this.encoder.setOption(dA.CURSOR_KEY_APPLICATION, D);
       }
       const C = A.key.length === 1 && A.key.charCodeAt(0) < 128 ? A.key.toLowerCase() : void 0, E = this.encoder.encode({
         action: Q,
@@ -2741,7 +2741,7 @@ function $g(B, A) {
   var g;
   (g = B.view) == null || g.open(A, "_blank", "noopener,noreferrer");
 }
-const dA = class IA {
+const fA = class IA {
   constructor(A) {
     this.terminal = A;
   }
@@ -2794,9 +2794,9 @@ const dA = class IA {
   dispose() {
   }
 };
-dA.URL_REGEX = /(?:https?:\/\/|mailto:|ftp:\/\/|ssh:\/\/|git:\/\/|tel:|magnet:|gemini:\/\/|gopher:\/\/|news:)[\w\-.~:\/?#@!$&*+,;=%]+/gi;
-dA.TRAILING_PUNCTUATION = /[.,;!?)\]]+$/;
-let AB = dA;
+fA.URL_REGEX = /(?:https?:\/\/|mailto:|ftp:\/\/|ssh:\/\/|git:\/\/|tel:|magnet:|gemini:\/\/|gopher:\/\/|news:)[\w\-.~:\/?#@!$&*+,;=%]+/gi;
+fA.TRAILING_PUNCTUATION = /[.,;!?)\]]+$/;
+let AB = fA;
 function gB(B, A) {
   var g;
   (g = B.view) == null || g.open(A, "_blank", "noopener,noreferrer");
@@ -3100,10 +3100,10 @@ const BB = [
   119363,
   119364
 ], IB = new Map(BB.map((B, A) => [B, A]));
-function FA(B) {
+function rA(B) {
   return IB.get(B) ?? -1;
 }
-const QB = 1109742, ag = 8, jA = "#4A90E2", EA = {
+const QB = 1109742, ag = 8, ZA = "#4A90E2", EA = {
   foreground: "#d4d4d4",
   background: "#1e1e1e",
   cursor: "#ffffff",
@@ -3129,10 +3129,10 @@ const QB = 1109742, ag = 8, jA = "#4A90E2", EA = {
   brightCyan: "#29b8db",
   brightWhite: "#ffffff"
 };
-function ZA(B, A) {
+function XA(B, A) {
   return B.width === A.width && B.height === A.height && B.format === A.format && B.dataPtr === A.data.byteOffset && B.dataLen === A.data.length;
 }
-class XA {
+class WA {
   constructor(A, g = {}) {
     this.cursorVisible = !0, this.lastCursorPosition = { x: 0, y: 0 }, this.onRequestRender = null, this.lastViewportY = 0, this.currentBuffer = null, this.kittyImageCache = /* @__PURE__ */ new Map(), this.kittyVirtualPlacements = /* @__PURE__ */ new Map(), this.currentDirectPlacements = [], this.lastKittyDirectSigs = /* @__PURE__ */ new Map(), this.kittyDamagedRows = /* @__PURE__ */ new Set(), this.currentRenderBuffer = null, this.currentKittyGraphics = null, this.currentSelectionCoords = null, this.hoveredHyperlinkId = 0, this.previousHoveredHyperlinkId = 0, this.hoveredLinkRange = null, this.previousHoveredLinkRange = null, this.decorations = [], this.previousDecorationRows = /* @__PURE__ */ new Set(), this.currentDecorationRows = /* @__PURE__ */ new Set(), this.currentScrollbackLength = 0, this.currentViewportY = 0, this.overlayCanvas = null, this.overlayCtx = null, this.canvas = A;
     const I = A.getContext("2d", { alpha: g.allowTransparency ?? !1 });
@@ -3396,9 +3396,9 @@ class XA {
     }
     A.flags & Y.FAINT && (this.ctx.globalAlpha = 1);
     const e = E + this.metrics.baseline + 2;
-    if (A.flags & Y.UNDERLINE && this.drawHorizontalLine(C, e, i, D), A.flags & Y.STRIKETHROUGH && this.drawHorizontalLine(C, E + this.metrics.height / 2, i, D), A.hyperlink_id > 0 && A.hyperlink_id === this.hoveredHyperlinkId && this.drawHorizontalLine(C, e, i, jA), this.hoveredLinkRange) {
+    if (A.flags & Y.UNDERLINE && this.drawHorizontalLine(C, e, i, D), A.flags & Y.STRIKETHROUGH && this.drawHorizontalLine(C, E + this.metrics.height / 2, i, D), A.hyperlink_id > 0 && A.hyperlink_id === this.hoveredHyperlinkId && this.drawHorizontalLine(C, e, i, ZA), this.hoveredLinkRange) {
       const G = this.hoveredLinkRange;
-      (I === G.startY && g >= G.startX && (I < G.endY || g <= G.endX) || I > G.startY && I < G.endY || I === G.endY && g <= G.endX && (I > G.startY || g >= G.startX)) && this.drawHorizontalLine(C, e, i, jA);
+      (I === G.startY && g >= G.startX && (I < G.endY || g <= G.endX) || I > G.startY && I < G.endY || I === G.endY && g <= G.endX && (I > G.startY || g >= G.startX)) && this.drawHorizontalLine(C, e, i, ZA);
     }
   }
   /**
@@ -3925,7 +3925,7 @@ class XA {
     const Q = this.kittyImageCache.get(I), C = (i = A.getKittyImagePixels) == null ? void 0 : i.call(A, g, I);
     if (!C)
       return (Q == null ? void 0 : Q.canvas) ?? null;
-    if (Q && ZA(Q, C))
+    if (Q && XA(Q, C))
       return Q.canvas;
     const E = this.decodeKittyImageToCanvas(C);
     return E ? (this.kittyImageCache.set(I, {
@@ -3960,13 +3960,13 @@ class XA {
     const E = Q.getGrapheme(I, g);
     if (!E || E.length < 3)
       return !1;
-    const i = FA(E[1]), o = FA(E[2]);
+    const i = rA(E[1]), o = rA(E[2]);
     if (i < 0 || o < 0)
       return !1;
     const D = A.fg_r << 16 | A.fg_g << 8 | A.fg_b;
     let s = D;
     if (E.length >= 4) {
-      const k = FA(E[3]);
+      const k = rA(E[3]);
       k >= 0 && (s = k << 24 | D);
     }
     const w = this.kittyVirtualPlacements.get(s);
@@ -3998,7 +3998,7 @@ class XA {
         let Q = this.kittyImageCache.get(I.imageId);
         const C = A.getKittyImagePixels(g, I.imageId);
         if (C) {
-          if (!Q || !ZA(Q, C)) {
+          if (!Q || !XA(Q, C)) {
             const E = this.decodeKittyImageToCanvas(C);
             if (!E)
               continue;
@@ -4313,7 +4313,7 @@ function CB(B) {
     endY: Math.max(0, Math.floor(B.endY))
   };
 }
-const hA = class cA {
+const NA = class hA {
   // ms between scroll steps
   constructor(A, g, I, Q) {
     this.selectionStart = null, this.selectionEnd = null, this.isSelecting = !1, this.mouseDownX = 0, this.mouseDownY = 0, this.dragThresholdMet = !1, this.mouseDownTarget = null, this.dirtySelectionRows = /* @__PURE__ */ new Set(), this.selectionChangedEmitter = new K(), this.boundCanvasMouseDownHandler = null, this.boundCanvasMouseMoveHandler = null, this.boundCanvasMouseLeaveHandler = null, this.boundCanvasMouseEnterHandler = null, this.boundCanvasClickHandler = null, this.boundDocumentMouseDownHandler = null, this.boundMouseUpHandler = null, this.boundContextMenuHandler = null, this.boundClickHandler = null, this.boundDocumentMouseMoveHandler = null, this.autoScrollInterval = null, this.autoScrollDirection = 0, this.terminal = A, this.renderer = g, this.wasmTerm = I, this.textarea = Q, this.attachEventListeners();
@@ -4642,7 +4642,7 @@ const hA = class cA {
    * Update auto-scroll based on mouse Y position within canvas
    */
   updateAutoScroll(A, g) {
-    const I = cA.AUTO_SCROLL_EDGE_SIZE;
+    const I = hA.AUTO_SCROLL_EDGE_SIZE;
     A < I ? this.startAutoScroll(-1) : A > g - I ? this.startAutoScroll(1) : this.stopAutoScroll();
   }
   /**
@@ -4658,7 +4658,7 @@ const hA = class cA {
         this.stopAutoScroll();
         return;
       }
-      const I = cA.AUTO_SCROLL_SPEED * this.autoScrollDirection;
+      const I = hA.AUTO_SCROLL_SPEED * this.autoScrollDirection;
       if (this.terminal.scrollLines(I), this.selectionEnd) {
         const Q = this.wasmTerm.getDimensions();
         if (this.autoScrollDirection < 0) {
@@ -4670,7 +4670,7 @@ const hA = class cA {
         }
       }
       this.requestRender();
-    }, cA.AUTO_SCROLL_INTERVAL));
+    }, hA.AUTO_SCROLL_INTERVAL));
   }
   /**
    * Stop auto-scrolling
@@ -4792,20 +4792,20 @@ const hA = class cA {
   requestRender() {
   }
 };
-hA.AUTO_SCROLL_EDGE_SIZE = 30;
-hA.AUTO_SCROLL_SPEED = 3;
-hA.AUTO_SCROLL_INTERVAL = 50;
-let EB = hA;
+NA.AUTO_SCROLL_EDGE_SIZE = 30;
+NA.AUTO_SCROLL_SPEED = 3;
+NA.AUTO_SCROLL_INTERVAL = 50;
+let EB = NA;
 function iB(B) {
   return B && B.__esModule && Object.prototype.hasOwnProperty.call(B, "default") ? B.default : B;
 }
-var lA = { exports: {} }, rA, WA;
+var KA = { exports: {} }, yA, vA;
 function oB() {
-  if (WA)
-    return rA;
-  WA = 1;
+  if (vA)
+    return yA;
+  vA = 1;
   var B = 1e3, A = B * 60, g = A * 60, I = g * 24, Q = I * 7, C = I * 365.25;
-  rA = function(s, w) {
+  yA = function(s, w) {
     w = w || {};
     var t = typeof s;
     if (t === "string" && s.length > 0)
@@ -4880,7 +4880,7 @@ function oB() {
     var a = w >= t * 1.5;
     return Math.round(s / t) + " " + e + (a ? "s" : "");
   }
-  return rA;
+  return yA;
 }
 function DB(B) {
   g.debug = g, g.default = g, g.coerce = o, g.disable = E, g.enable = Q, g.enabled = i, g.humanize = oB(), g.destroy = D, Object.keys(B).forEach((s) => {
@@ -5107,8 +5107,8 @@ var wB = DB;
       return "[UnexpectedJSONParseError]: " + D.message;
     }
   };
-})(lA, lA.exports);
-var sB = lA.exports;
+})(KA, KA.exports);
+var sB = KA.exports;
 const tB = /* @__PURE__ */ iB(sB);
 function cg() {
   if (typeof window > "u")
@@ -5132,7 +5132,7 @@ function CA(B, A, g) {
   const Q = hg(I);
   I.record({ name: B, ts: A, dur: Q - A, data: g });
 }
-const Ng = 1, kg = 2, Mg = 4, KA = {
+const Ng = 1, kg = 2, Mg = 4, qA = {
   NONE: 0,
   PARTIAL: 1,
   FULL: 2
@@ -5145,8 +5145,8 @@ const Ng = 1, kg = 2, Mg = 4, KA = {
   INVISIBLE: 32,
   BLINK: 64,
   FAINT: 128
-}, oA = 32, eB = 1, GB = 1, aB = 2, vA = 4, DA = { r: 74, g: 144, b: 226, a: 255 }, zA = Array.from({ length: 128 }, (B, A) => String.fromCharCode(A)), wA = 32, cB = [];
-class fA {
+}, oA = 32, eB = 1, GB = 1, aB = 2, zA = 4, DA = { r: 74, g: 144, b: 226, a: 255 }, PA = Array.from({ length: 128 }, (B, A) => String.fromCharCode(A)), wA = 32, cB = [];
+class pA {
   constructor(A) {
     this.cols = 0, this.rows = 0, this.data = new ArrayBuffer(0), this.u8 = new Uint8Array(0), this.view = new DataView(new ArrayBuffer(0)), this.resolved = kB(), this.gl = A;
     const g = A.createBuffer();
@@ -5178,7 +5178,7 @@ class fA {
     if (!Number.isSafeInteger(E) || A.viewportCells.length < E || ((C !== this.cols || Q !== this.rows) && this.resize(C, Q), C !== this.cols || Q !== this.rows))
       return;
     const i = A.rowFlags, o = [], D = Ng | kg | Mg;
-    if (I || A.dirtyState === KA.FULL)
+    if (I || A.dirtyState === qA.FULL)
       for (let M = 0; M < Q; M++)
         o.push(M);
     else
@@ -5186,7 +5186,7 @@ class fA {
         i[M] & D && o.push(M);
     if (o.length === 0)
       return;
-    if (fA.shouldDebugCells() && A.dirtyState === KA.FULL)
+    if (pA.shouldDebugCells() && A.dirtyState === qA.FULL)
       for (let M = 0; M < Math.min(3, Q); M++) {
         const y = M * C;
         let J = "";
@@ -5261,9 +5261,9 @@ class fA {
         this.writeEmptyCell(r);
         continue;
       }
-      const S = h.width === 0 ? 0 : h.width, L = H && k >= N && k <= F, n = G > 0 ? h.hyperlink_id === G : J && k >= M && k <= y, NA = NB(t, e, k);
-      hB(h, w, L, n, NA, a);
-      let pA = 0, R = null;
+      const S = h.width === 0 ? 0 : h.width, L = H && k >= N && k <= F, n = G > 0 ? h.hyperlink_id === G : J && k >= M && k <= y, kA = NB(t, e, k);
+      hB(h, w, L, n, kA, a);
+      let OA = 0, R = null;
       if (S > 0 && a.fgA > 0 && !(h.flags & b.INVISIBLE)) {
         let X = "", iA = !1;
         if (h.grapheme_len > 0) {
@@ -5271,15 +5271,15 @@ class fA {
           X = d !== void 0 ? d : C ? C(A, k) : "", X.length === 1 ? iA = X.charCodeAt(0) > wA : iA = X.trim().length > 0;
         } else {
           const d = h.codepoint || wA;
-          d > wA && (X = d < zA.length ? zA[d] : String.fromCodePoint(d), iA = !0);
+          d > wA && (X = d < PA.length ? PA[d] : String.fromCodePoint(d), iA = !0);
         }
         if (iA) {
           const d = (h.flags & b.BOLD) !== 0, Lg = (h.flags & b.ITALIC) !== 0;
-          R = I.getGlyph(X, d, Lg), R.isColor && (pA |= eB);
+          R = I.getGlyph(X, d, Lg), R.isColor && (OA |= eB);
         }
       }
       const Jg = (R == null ? void 0 : R.atlasX) ?? 0, Hg = (R == null ? void 0 : R.atlasY) ?? 0, ng = (R == null ? void 0 : R.atlasW) ?? 0, Yg = (R == null ? void 0 : R.atlasH) ?? 0, Sg = (R == null ? void 0 : R.bearingX) ?? 0, Rg = (R == null ? void 0 : R.bearingY) ?? 0;
-      this.view.setUint16(r + 0, Jg, !0), this.view.setUint16(r + 2, Hg, !0), this.view.setUint16(r + 4, ng, !0), this.view.setUint16(r + 6, Yg, !0), this.view.setInt16(r + 8, PA(Sg), !0), this.view.setInt16(r + 10, PA(Rg), !0), this.view.setUint32(r + 12, _(S, a.decoFlags, pA, 0), !0), this.view.setUint32(
+      this.view.setUint16(r + 0, Jg, !0), this.view.setUint16(r + 2, Hg, !0), this.view.setUint16(r + 4, ng, !0), this.view.setUint16(r + 6, Yg, !0), this.view.setInt16(r + 8, VA(Sg), !0), this.view.setInt16(r + 10, VA(Rg), !0), this.view.setUint32(r + 12, _(S, a.decoFlags, OA, 0), !0), this.view.setUint32(
         r + 16,
         _(a.fgR, a.fgG, a.fgB, a.fgA),
         !0
@@ -5335,17 +5335,17 @@ function hB(B, A, g, I, Q, C) {
     t = e, e = S;
   }
   !g && (Q != null && Q.foreground) && (E = Q.foreground.r, i = Q.foreground.g, o = Q.foreground.b);
-  let G = t && !a ? yA(A.foreground.a) * 255 : 255;
-  Q != null && Q.foreground && !g && (G = yA(Q.foreground.a) * 255), B.flags & b.INVISIBLE ? G = 0 : B.flags & b.FAINT && (G = Math.round(G * 0.5));
+  let G = t && !a ? JA(A.foreground.a) * 255 : 255;
+  Q != null && Q.foreground && !g && (G = JA(Q.foreground.a) * 255), B.flags & b.INVISIBLE ? G = 0 : B.flags & b.FAINT && (G = Math.round(G * 0.5));
   let N = e && !a ? 0 : 255;
   if (!g && (Q != null && Q.background) && (D = Q.background.r, s = Q.background.g, w = Q.background.b, N = W(Math.round(Q.background.a * 255))), g) {
-    const k = yA(A.selectionOpacity * A.selectionBackground.a), h = e ? A.background.r : D, r = e ? A.background.g : s, S = e ? A.background.b : w, L = 1 - k;
+    const k = JA(A.selectionOpacity * A.selectionBackground.a), h = e ? A.background.r : D, r = e ? A.background.g : s, S = e ? A.background.b : w, L = 1 - k;
     D = W(Math.round(h * L + A.selectionBackground.r * k)), s = W(Math.round(r * L + A.selectionBackground.g * k)), w = W(Math.round(S * L + A.selectionBackground.b * k)), N = 255, A.selectionForeground && (E = A.selectionForeground.r, i = A.selectionForeground.g, o = A.selectionForeground.b, G = W(Math.round(A.selectionForeground.a * 255)));
   }
   let F = 0;
-  B.flags & b.UNDERLINE && (F |= GB), B.flags & b.STRIKETHROUGH && (F |= aB), I && (F |= vA);
+  B.flags & b.UNDERLINE && (F |= GB), B.flags & b.STRIKETHROUGH && (F |= aB), I && (F |= zA);
   let H = E, M = i, y = o, J = 255;
-  F & vA && (H = DA.r, M = DA.g, y = DA.b, J = DA.a), C.fgR = E, C.fgG = i, C.fgB = o, C.fgA = W(Math.round(G)), C.bgR = D, C.bgG = s, C.bgB = w, C.bgA = N, C.decoR = H, C.decoG = M, C.decoB = y, C.decoA = J, C.decoFlags = F;
+  F & zA && (H = DA.r, M = DA.g, y = DA.b, J = DA.a), C.fgR = E, C.fgG = i, C.fgB = o, C.fgA = W(Math.round(G)), C.bgR = D, C.bgG = s, C.bgB = w, C.bgA = N, C.decoR = H, C.decoG = M, C.decoB = y, C.decoA = J, C.decoFlags = F;
 }
 function NB(B, A, g) {
   for (let I = B.length - 1; I >= 0; I--) {
@@ -5358,10 +5358,10 @@ function NB(B, A, g) {
 function W(B) {
   return !Number.isFinite(B) || B < 0 ? 0 : B > 255 ? 255 : B;
 }
-function PA(B) {
+function VA(B) {
   return Number.isFinite(B) ? B < -32768 ? -32768 : B > 32767 ? 32767 : Math.trunc(B) : 0;
 }
-function yA(B) {
+function JA(B) {
   return Number.isFinite(B) ? B < 0 ? 0 : B > 1 ? 1 : B : 1;
 }
 function kB() {
@@ -5405,7 +5405,7 @@ class MB {
       shelves: [],
       nextShelfY: 0,
       nextShelfId: 1
-    }, this.canvas = VA(1, 1), this.colorCanvas = VA(1, 1);
+    }, this.canvas = _A(1, 1), this.colorCanvas = _A(1, 1);
     const s = this.canvas.getContext("2d"), w = this.colorCanvas.getContext("2d");
     if (!s || !w)
       throw new Error("Failed to get 2D context for glyph atlas");
@@ -5523,7 +5523,7 @@ class MB {
         L.data
       ), n.pixelStorei(n.UNPACK_PREMULTIPLY_ALPHA_WEBGL, 0);
     else {
-      const NA = rB(L.data, H, M);
+      const kA = rB(L.data, H, M);
       n.activeTexture(n.TEXTURE0), n.bindTexture(n.TEXTURE_2D, this.atlasTexture), n.pixelStorei(n.UNPACK_ALIGNMENT, 1), n.pixelStorei(n.UNPACK_ROW_LENGTH, 0), n.pixelStorei(n.UNPACK_FLIP_Y_WEBGL, 0), n.pixelStorei(n.UNPACK_COLORSPACE_CONVERSION_WEBGL, n.NONE), n.pixelStorei(n.UNPACK_PREMULTIPLY_ALPHA_WEBGL, 0), n.texSubImage2D(
         n.TEXTURE_2D,
         0,
@@ -5533,7 +5533,7 @@ class MB {
         M,
         n.RGBA,
         n.UNSIGNED_BYTE,
-        NA
+        kA
       );
     }
     return {
@@ -5742,7 +5742,7 @@ function JB(B) {
 function eA(B, A) {
   return Number.isFinite(B) && B > 0 ? B : A;
 }
-function VA(B, A) {
+function _A(B, A) {
   if (typeof OffscreenCanvas < "u" && !HB(OffscreenCanvas))
     return new OffscreenCanvas(B, A);
   if (nB() && typeof document < "u" && document.createElement) {
@@ -5990,7 +5990,7 @@ void main() {
     fragColor = vec4(v_fgColor.rgb * outA, outA);
   }
 }
-`, _A = `#version 300 es
+`, $A = `#version 300 es
 precision highp float;
 
 layout(location = 0) in vec2 a_position;
@@ -6049,14 +6049,14 @@ void main() {
   }
   fragColor = u_color;
 }
-`, O = tB("bootty:webgl"), u = 32, $A = 3;
+`, O = tB("bootty:webgl"), u = 32, Ag = 3;
 let fB = class {
   constructor(A = {}) {
-    this.gridCols = 0, this.gridRows = 0, this.cellSizePx = { width: 0, height: 0, baseline: 0 }, this.contextValid = !1, this.contextLossCount = 0, this.forceFullUpload = !0, this.sceneWidth = 0, this.sceneHeight = 0, this.customPostProcessSource = null, this.postProcessActive = !1, this.postProcessStartTime = Ag(), this.handleContextLost = (g) => {
+    this.gridCols = 0, this.gridRows = 0, this.cellSizePx = { width: 0, height: 0, baseline: 0 }, this.contextValid = !1, this.contextLossCount = 0, this.forceFullUpload = !0, this.sceneWidth = 0, this.sceneHeight = 0, this.customPostProcessSource = null, this.postProcessActive = !1, this.postProcessStartTime = GA(), this.handleContextLost = (g) => {
       var I, Q;
-      g.preventDefault(), this.contextValid = !1, this.contextLossCount += 1, this.contextLossCount >= $A && ((Q = (I = this.options).onContextLoss) == null || Q.call(I));
+      g.preventDefault(), this.contextValid = !1, this.contextLossCount += 1, this.contextLossCount >= Ag && ((Q = (I = this.options).onContextLoss) == null || Q.call(I));
     }, this.handleContextRestored = () => {
-      !this.canvas || !this.gl || (this.initResources(), this.contextValid = !0, this.forceFullUpload = !0, this.contextLossCount >= $A && (this.contextValid = !1));
+      !this.canvas || !this.gl || (this.initResources(), this.contextValid = !0, this.forceFullUpload = !0, this.contextLossCount >= Ag && (this.contextValid = !1));
     }, O("WebGLRenderer constructor called"), this.options = A, this.fontSize = A.fontSize ?? 15, this.fontFamily = A.fontFamily ?? "monospace", this.fontWeight = A.fontWeight ?? 400, this.fixedDevicePixelRatio = A.devicePixelRatio, this.dpr = this.getDevicePixelRatio(), this.metrics = this.measureFont(), this.theme = {
       foreground: { r: 0, g: 0, b: 0, a: 1 },
       background: { r: 0, g: 0, b: 0, a: 1 },
@@ -6145,7 +6145,7 @@ let fB = class {
         this.postProcessActive = !1;
         return;
       }
-      this.postProcessActive = !0, this.canvas && this.resizeSceneFramebuffer(this.canvas.width, this.canvas.height), this.compilePostProcessProgram(A);
+      this.postProcessStartTime = GA(), this.postProcessActive = !0, this.canvas && this.resizeSceneFramebuffer(this.canvas.width, this.canvas.height), this.compilePostProcessProgram(A);
     }
   }
   setFontSize(A) {
@@ -6194,7 +6194,7 @@ let fB = class {
     const A = this.gl, g = A.createBuffer();
     if (!g)
       throw new Error("Failed to create quad buffer");
-    this.quadVbo = g, A.bindBuffer(A.ARRAY_BUFFER, g), A.bufferData(A.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), A.STATIC_DRAW), this.cellBuffer = new fA(A), this.glyphAtlas = new MB(A, this.fontSize, this.fontFamily, this.fontWeight, this.dpr), this.background = this.createProgramInfo(YB, SB, [
+    this.quadVbo = g, A.bindBuffer(A.ARRAY_BUFFER, g), A.bufferData(A.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 1, 1]), A.STATIC_DRAW), this.cellBuffer = new pA(A), this.glyphAtlas = new MB(A, this.fontSize, this.fontFamily, this.fontWeight, this.dpr), this.background = this.createProgramInfo(YB, SB, [
       "u_cellSize",
       "u_gridSize"
     ]), this.glyph = this.createProgramInfo(UB, lB, [
@@ -6213,7 +6213,7 @@ let fB = class {
       dB,
       ["u_rectOrigin", "u_rectSize", "u_canvasSize", "u_color"],
       !0
-    ), this.forceFullUpload = !0, this.customPostProcessSource !== null && (this.canvas && this.resizeSceneFramebuffer(this.canvas.width, this.canvas.height), this.compilePostProcessProgram(this.customPostProcessSource));
+    ), this.forceFullUpload = !0, this.customPostProcessSource !== null && (this.postProcessStartTime = GA(), this.canvas && this.resizeSceneFramebuffer(this.canvas.width, this.canvas.height), this.compilePostProcessProgram(this.customPostProcessSource));
   }
   releaseResources() {
     var g, I;
@@ -6257,11 +6257,11 @@ let fB = class {
     const g = this.gl;
     let I;
     try {
-      I = JA(g, _A, A);
+      I = HA(g, $A, A);
     } catch (C) {
       O("custom post-process shader failed to compile, falling back to passthrough: %s", C);
       try {
-        I = JA(g, _A, KB);
+        I = HA(g, $A, KB);
       } catch (E) {
         O("passthrough post-process shader failed to compile: %s", E);
         return;
@@ -6292,7 +6292,7 @@ let fB = class {
     if (!this.gl || !this.canvas || !this.sceneTexture || !this.postProcessProgram)
       return;
     const A = this.gl, g = this.postProcessProgram;
-    A.disable(A.BLEND), A.viewport(0, 0, this.canvas.width, this.canvas.height), A.useProgram(g.program), A.bindVertexArray(g.vao), A.activeTexture(A.TEXTURE0), A.bindTexture(A.TEXTURE_2D, this.sceneTexture), g.uScene && A.uniform1i(g.uScene, 0), g.uResolution && A.uniform2f(g.uResolution, this.canvas.width, this.canvas.height), g.uTime && A.uniform1f(g.uTime, (Ag() - this.postProcessStartTime) / 1e3), A.drawArrays(A.TRIANGLE_STRIP, 0, 4);
+    A.disable(A.BLEND), A.viewport(0, 0, this.canvas.width, this.canvas.height), A.useProgram(g.program), A.bindVertexArray(g.vao), A.activeTexture(A.TEXTURE0), A.bindTexture(A.TEXTURE_2D, this.sceneTexture), g.uScene && A.uniform1i(g.uScene, 0), g.uResolution && A.uniform2f(g.uResolution, this.canvas.width, this.canvas.height), g.uTime && A.uniform1f(g.uTime, (GA() - this.postProcessStartTime) / 1e3), A.drawArrays(A.TRIANGLE_STRIP, 0, 4);
   }
   prepareFrame(A) {
     if (!this.contextValid || !this.gl || !this.canvas)
@@ -6339,7 +6339,7 @@ let fB = class {
   createProgramInfo(A, g, I, Q = !1) {
     if (!this.gl || !this.quadVbo)
       throw new Error("WebGLRenderer is not initialized");
-    const C = this.gl, E = JA(C, A, g), i = C.createVertexArray();
+    const C = this.gl, E = HA(C, A, g), i = C.createVertexArray();
     if (!i)
       throw new Error("Failed to create VAO");
     if (C.bindVertexArray(i), C.bindBuffer(C.ARRAY_BUFFER, this.quadVbo), C.enableVertexAttribArray(0), C.vertexAttribPointer(0, 2, C.FLOAT, !1, 0, 0), !Q) {
@@ -6412,7 +6412,7 @@ let fB = class {
     this.dpr = A, this.metrics = this.measureFont(), (g = this.glyphAtlas) == null || g.reset(this.fontSize, this.fontFamily, this.fontWeight, this.dpr), this.gridCols > 0 && this.gridRows > 0 && this.resize(this.gridCols, this.gridRows), this.forceFullUpload = !0;
   }
 };
-function Ag() {
+function GA() {
   return typeof performance < "u" ? performance.now() : Date.now();
 }
 function gg(B, A, g) {
@@ -6425,7 +6425,7 @@ function gg(B, A, g) {
   }
   return I;
 }
-function JA(B, A, g) {
+function HA(B, A, g) {
   const I = gg(B, B.VERTEX_SHADER, A), Q = gg(B, B.FRAGMENT_SHADER, g), C = B.createProgram();
   if (!C)
     throw new Error("Failed to create program");
@@ -6570,9 +6570,32 @@ class Bg {
   setOnRequestRender(A) {
     this.onRequestRender = A;
   }
-  /** See VendoredWebGLRenderer.setPostProcessShader for the shader contract. */
+  /**
+   * See VendoredWebGLRenderer.setPostProcessShader for the shader contract.
+   *
+   * Wakes the terminal for one fresh frame: ghostty-web only repaints on its
+   * own event-driven wake points (PTY writes, cursor blink, etc — see
+   * Terminal.requestRender), so an idle terminal wouldn't otherwise pick up
+   * a shader swap until the next unrelated wake, which could be up to a
+   * cursor-blink-interval away. A single wake is enough for a static effect;
+   * an animated one (e.g. a shader whose u_time drives a ramp) needs the
+   * caller to keep calling requestRender() for the animation's duration —
+   * see requestRender below.
+   */
   setPostProcessShader(A) {
-    this.vendored.setPostProcessShader(A);
+    var g;
+    this.vendored.setPostProcessShader(A), (g = this.onRequestRender) == null || g.call(this);
+  }
+  /**
+   * Force a render on the next frame. Exposed so callers driving a
+   * u_time-based post-process animation (e.g. a ramp in/out) can pump
+   * continuous frames while the terminal is otherwise idle and wouldn't
+   * repaint on its own — call this once per requestAnimationFrame tick for
+   * the animation's duration.
+   */
+  requestRender() {
+    var A;
+    (A = this.onRequestRender) == null || A.call(this);
   }
   startCursorBlink() {
     if (this.cursorBlinkInterval !== void 0)
@@ -6621,7 +6644,7 @@ class Bg {
       // shown blank/stale rows when dirty-row metadata and viewport snapshots
       // disagree. This is conservative but correct; rowFlags still carry dirty
       // information for future optimization.
-      dirtyState: KA.FULL,
+      dirtyState: qA.FULL,
       selectionRange: s ? {
         startCol: s.startCol,
         startRow: s.startRow,
@@ -6747,14 +6770,14 @@ function Ig(B) {
   if (A.startsWith("#")) {
     const I = A.slice(1);
     if (I.length === 3 || I.length === 4)
-      return HA({
+      return nA({
         r: Number.parseInt(I[0] + I[0], 16),
         g: Number.parseInt(I[1] + I[1], 16),
         b: Number.parseInt(I[2] + I[2], 16),
         a: I.length === 4 ? Number.parseInt(I[3] + I[3], 16) / 255 : 1
       });
     if (I.length === 6 || I.length === 8)
-      return HA({
+      return nA({
         r: Number.parseInt(I.slice(0, 2), 16),
         g: Number.parseInt(I.slice(2, 4), 16),
         b: Number.parseInt(I.slice(4, 6), 16),
@@ -6765,16 +6788,16 @@ function Ig(B) {
   if (g) {
     const I = g[1].split(",").map((Q) => Q.trim()).filter(Boolean);
     if (I.length >= 3)
-      return HA({
-        r: nA(I[0]),
-        g: nA(I[1]),
-        b: nA(I[2]),
+      return nA({
+        r: YA(I[0]),
+        g: YA(I[1]),
+        b: YA(I[2]),
         a: I[3] !== void 0 ? mB(Number.parseFloat(I[3])) : 1
       });
   }
   return null;
 }
-function HA(B) {
+function nA(B) {
   return [B.r, B.g, B.b, B.a].every(Number.isFinite) ? B : null;
 }
 function xB(B, A) {
@@ -6783,7 +6806,7 @@ function xB(B, A) {
   const I = A.createElement("canvas").getContext("2d");
   return I ? (I.fillStyle = "#000000", I.fillStyle = B, typeof I.fillStyle == "string" ? I.fillStyle : null) : null;
 }
-function nA(B) {
+function YA(B) {
   return B.endsWith("%") ? Qg(Number.parseFloat(B) / 100 * 255) : Qg(Number.parseFloat(B));
 }
 function bB(B, A, g) {
@@ -7132,10 +7155,10 @@ class yg {
             s
           );
           const w = this.canvas.ownerDocument.createElement("canvas");
-          w.style.display = "block", w.style.cursor = "text", w.addEventListener("mousedown", this.boundCanvasMouseDownFocusHandler), w.addEventListener("touchend", this.boundCanvasTouchEndFocusHandler), this.canvas.replaceWith(w), this.canvas = w, this.renderer = new XA(this.canvas, C);
+          w.style.display = "block", w.style.cursor = "text", w.addEventListener("mousedown", this.boundCanvasMouseDownFocusHandler), w.addEventListener("touchend", this.boundCanvasTouchEndFocusHandler), this.canvas.replaceWith(w), this.canvas = w, this.renderer = new WA(this.canvas, C);
         }
       else
-        this.renderer = new XA(this.canvas, C);
+        this.renderer = new WA(this.canvas, C);
       this.renderer.resize(this.cols, this.rows), this.updateWasmPixelSize();
       const E = this.canvas, i = this.renderer, o = this.wasmTerm, D = {
         hasMouseTracking: () => (o == null ? void 0 : o.hasMouseTracking()) ?? !1,
@@ -7936,10 +7959,10 @@ For tests, pass a Ghostty instance directly:
   return m;
 }
 export {
-  XA as CanvasRenderer,
+  WA as CanvasRenderer,
   Y as CellFlags,
   EA as DEFAULT_THEME,
-  GA as DirtyState,
+  aA as DirtyState,
   K as EventEmitter,
   vB as FitAddon,
   l as Ghostty,
@@ -7948,7 +7971,7 @@ export {
   c as Key,
   Cg as KeyAction,
   Zg as KeyEncoder,
-  qA as KeyEncoderOption,
+  dA as KeyEncoderOption,
   Vg as LinkDetector,
   f as Mods,
   _g as OSC8LinkProvider,

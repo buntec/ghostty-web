@@ -113,6 +113,7 @@ export class Terminal implements ITerminalCore {
   private isSuspended = false;
   private animationFrameId?: number;
   private forceNextRender = false;
+  private awaitingEcho = false;
 
   // Addons
   private addons: ITerminalAddon[] = [];
@@ -169,6 +170,8 @@ export class Terminal implements ITerminalCore {
       allowTransparency: options.allowTransparency ?? false,
       convertEol: options.convertEol ?? false,
       disableStdin: options.disableStdin ?? false,
+      copyOnSelect: options.copyOnSelect ?? true,
+      copyMode: options.copyMode ?? 'clipboard',
       smoothScrollDuration: options.smoothScrollDuration ?? 100, // Default: 100ms smooth scroll
       scrollSensitivity: options.scrollSensitivity ?? 1, // Wheel/trackpad scroll-speed multiplier
       renderer: options.renderer ?? 'canvas',
@@ -599,8 +602,10 @@ export class Terminal implements ITerminalCore {
       const renderer = this.renderer;
       const wasmTerm = this.wasmTerm;
       const mouseConfig: MouseTrackingConfig = {
-        hasMouseTracking: () => wasmTerm?.hasMouseTracking() ?? false,
-        hasSgrMouseMode: () => wasmTerm?.getMode(1006, false) ?? true, // SGR extended mode
+        // Terminal.reset() replaces the WASM terminal while InputHandler and
+        // this callback object stay alive, so resolve through the owner.
+        hasMouseTracking: () => this.wasmTerm?.hasMouseTracking() ?? false,
+        hasSgrMouseMode: () => this.wasmTerm?.getMode(1006, false) ?? true, // SGR extended mode
         getCellDimensions: () => ({
           width: renderer.charWidth,
           height: renderer.charHeight,
@@ -622,6 +627,7 @@ export class Terminal implements ITerminalCore {
           }
           // Clear selection when user types
           this.selectionManager?.clearSelection();
+          this.awaitingEcho = true;
           // Input handler fires data events
           this.dataEmitter.fire(data);
         },
@@ -639,7 +645,9 @@ export class Terminal implements ITerminalCore {
           return this.wasmTerm?.getMode(mode, false) ?? false;
         },
         () => {
-          // Handle Cmd+C copy - returns true if there was a selection to copy
+          // Native mode preserves Coder 0.4's browser-owned copy event. The
+          // host can serialize canvas selection through a synchronous listener.
+          if (this.options.copyMode === 'native') return false;
           return this.copySelection();
         },
         this.textarea,
@@ -741,6 +749,11 @@ export class Terminal implements ITerminalCore {
    * Internal write implementation (extracted from write())
    */
   private writeInternal(data: string | Uint8Array, callback?: () => void): void {
+    if ((typeof data === 'string' ? data.length : data.byteLength) === 0) {
+      if (callback) this.scheduleAnimationFrame(callback);
+      return;
+    }
+
     // Note: We intentionally do NOT clear selection on write - most modern terminals
     // preserve selection when new data arrives. Selection is cleared by user actions
     // like clicking or typing, not by incoming data.
@@ -793,9 +806,16 @@ export class Terminal implements ITerminalCore {
       this.scheduleAnimationFrame(callback);
     }
 
-    // Wake the render scheduler — the write almost certainly mutated
-    // visible state. Idempotent if a render is already pending.
-    this.requestRender();
+    if (this.awaitingEcho) {
+      // Render echoed user input immediately to minimize perceived latency.
+      this.awaitingEcho = false;
+      if (this.renderer && this.wasmTerm) {
+        this.renderer.render(this.wasmTerm, false, this.viewportY, this, this.scrollbarOpacity);
+      }
+    } else {
+      // Wake the event-driven scheduler for ordinary program output.
+      this.requestRender();
+    }
   }
 
   /**
@@ -825,6 +845,8 @@ export class Terminal implements ITerminalCore {
       return;
     }
 
+    this.awaitingEcho = true;
+
     // Check if terminal has bracketed paste mode enabled
     if (this.wasmTerm!.hasBracketedPaste()) {
       // Wrap with bracketed paste sequences (DEC mode 2004)
@@ -850,6 +872,7 @@ export class Terminal implements ITerminalCore {
     }
 
     if (wasUserInput) {
+      this.awaitingEcho = true;
       // Trigger onData event as if user typed it
       this.dataEmitter.fire(data);
     } else {
@@ -935,6 +958,7 @@ export class Terminal implements ITerminalCore {
     }
     const config = this.buildWasmConfig();
     this.wasmTerm = this.ghostty!.createTerminal(this.cols, this.rows, config);
+    this.selectionManager?.setWasmTerminal(this.wasmTerm);
 
     // The fresh WASM terminal starts with zero cell pixel dims, so CSI
     // 14/16/18 t and kitty graphics sizing would silently report zeros
@@ -1506,7 +1530,7 @@ export class Terminal implements ITerminalCore {
    * loop with self-cancel logic vs. ad-hoc rAF scheduling). We picked
    * this shape for simplicity.
    */
-  private requestRender(): void {
+  public requestRender(): void {
     if (this.animationFrameId !== undefined) return;
     if (this.isDisposed || !this.isOpen || this.isSuspended) return;
     this.animationFrameId = this.scheduleAnimationFrame(this.renderTick);
@@ -2234,7 +2258,7 @@ export class Terminal implements ITerminalCore {
    * when multiple queries are processed in a single write() call (e.g., when
    * buffered data is written all at once during terminal initialization).
    */
-  private processTerminalResponses(): void {
+  public processTerminalResponses(): void {
     if (!this.wasmTerm) return;
 
     // Read all pending responses from the WASM terminal

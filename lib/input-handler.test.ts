@@ -534,21 +534,77 @@ describe('InputHandler', () => {
       expect(dataReceived[0].charCodeAt(0)).toBe(0x1a);
     });
 
-    test('Cmd+C allows copy (no data sent)', () => {
+    test('Cmd+C explicitly copies a terminal selection', () => {
+      let copyRequests = 0;
       const handler = new InputHandler(
         ghostty,
         container as any,
         (data) => dataReceived.push(data),
         () => {
           bellCalled = true;
+        },
+        undefined,
+        undefined,
+        undefined,
+        () => {
+          copyRequests++;
+          return true;
         }
       );
+      const event = createKeyEvent('KeyC', 'c', { meta: true });
 
-      simulateKey(container, createKeyEvent('KeyC', 'c', { meta: true }));
+      simulateKey(container, event);
 
-      // Cmd+C should NOT send data - it should allow copy operation
-      // SelectionManager handles the actual copying
+      expect(copyRequests).toBe(1);
       expect(dataReceived.length).toBe(0);
+      expect(event.preventDefault).toHaveBeenCalled();
+    });
+
+    test('custom host handling can defer Cmd+C to the native copy event', () => {
+      let copyRequests = 0;
+      const handler = new InputHandler(
+        ghostty,
+        container as any,
+        (data) => dataReceived.push(data),
+        () => {
+          bellCalled = true;
+        },
+        undefined,
+        (event) => (event.metaKey && event.code === 'KeyC' ? false : undefined),
+        undefined,
+        () => {
+          copyRequests++;
+          return true;
+        }
+      );
+      const event = createKeyEvent('KeyC', 'c', { meta: true });
+
+      simulateKey(container, event);
+
+      expect(copyRequests).toBe(0);
+      expect(dataReceived.length).toBe(0);
+      expect(event.preventDefault).not.toHaveBeenCalled();
+    });
+
+    test('Cmd+C preserves native copy when the terminal has no selection', () => {
+      const handler = new InputHandler(
+        ghostty,
+        container as any,
+        (data) => dataReceived.push(data),
+        () => {
+          bellCalled = true;
+        },
+        undefined,
+        undefined,
+        undefined,
+        () => false
+      );
+      const event = createKeyEvent('KeyC', 'c', { meta: true });
+
+      simulateKey(container, event);
+
+      expect(dataReceived.length).toBe(0);
+      expect(event.preventDefault).not.toHaveBeenCalled();
     });
   });
 
@@ -1190,6 +1246,264 @@ describe('InputHandler', () => {
       simulateKey(container, createKeyEvent('KeyV', 'v', { meta: true }));
 
       expect(dataReceived.length).toBe(0);
+    });
+  });
+
+  // Regression tests for the encoder-bypass removal. Two representative
+  // cases cover the two distinct code paths the old fast paths poisoned:
+  //
+  //   1. Shift+Enter — modifiers reach the encoder (the original bug class
+  //      that caught Shift+Home, Shift+F1, etc.; one test is enough).
+  //   2. Surrogate-pair emoji — multi-code-unit utf8 passes through
+  //      (covers both non-ASCII and non-BMP in one shot).
+  describe('Regression: encoder bypass removal', () => {
+    test('Shift+Enter differs from plain Enter', () => {
+      const handler = new InputHandler(
+        ghostty,
+        container as any,
+        (data) => dataReceived.push(data),
+        () => {
+          bellCalled = true;
+        }
+      );
+
+      simulateKey(container, createKeyEvent('Enter', 'Enter'));
+      expect(dataReceived[0]).toBe('\r');
+
+      dataReceived.length = 0;
+      simulateKey(container, createKeyEvent('Enter', 'Enter', { shift: true }));
+      expect(dataReceived.length).toBe(1);
+      // Ghostty emits the modifyOtherKeys sequence for Shift+Enter by default.
+      expect(dataReceived[0]).toBe('\x1b[27;2;13~');
+    });
+
+    test('surrogate-pair emoji is emitted as UTF-8', () => {
+      const handler = new InputHandler(
+        ghostty,
+        container as any,
+        (data) => dataReceived.push(data),
+        () => {
+          bellCalled = true;
+        }
+      );
+
+      simulateKey(container, createKeyEvent('KeyA', '😀'));
+      expect(dataReceived).toEqual(['😀']);
+    });
+  });
+
+  describe('Mouse event cleanup', () => {
+    // Mouse tracking config that always reports tracking enabled, with 10x20
+    // cells and a 0,0 canvas offset so pixel→cell math is easy to reason about.
+    const trackingMouseConfig = {
+      hasMouseTracking: () => true,
+      hasSgrMouseMode: () => true,
+      getCellDimensions: () => ({ width: 10, height: 20 }),
+      getCanvasOffset: () => ({ left: 0, top: 0 }),
+    };
+
+    test('mouseup on document (not container) clears pressed-button state', () => {
+      const handler = new InputHandler(
+        ghostty,
+        container as any,
+        (data) => dataReceived.push(data),
+        () => {
+          bellCalled = true;
+        },
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        trackingMouseConfig
+      );
+
+      // Press inside the container.
+      container.dispatchEvent(new MouseEvent('mousedown', { button: 0, clientX: 5, clientY: 10 }));
+      expect(dataReceived.length).toBe(1);
+
+      // Release on document, outside the container. The listener is attached
+      // to document for exactly this case; the old code attached to container
+      // and would miss this release, leaving the button flagged as held.
+      document.dispatchEvent(new MouseEvent('mouseup', { button: 0, clientX: 5, clientY: 10 }));
+      expect(dataReceived.length).toBe(2);
+      expect(dataReceived[1]).toMatch(/^\x1b\[<0;\d+;\d+m$/); // SGR release
+
+      // A subsequent motion in any-motion mode must not report a drag —
+      // the button bit should have been cleared.
+      // Install a getMode callback that enables any-motion tracking (1003).
+      (handler as any).getModeCallback = (mode: number) => mode === 1003;
+      container.dispatchEvent(new MouseEvent('mousemove', { button: 0, clientX: 15, clientY: 10 }));
+      // Motion-with-no-button reports button 35 (motion flag 32 + base 3 for
+      // "no button held"); see xterm SGR encoding in handleMouseMove.
+      const last = dataReceived[dataReceived.length - 1];
+      expect(last).toMatch(/^\x1b\[<35;/);
+    });
+
+    test('mouseup outside canvas bounds still clears button state', () => {
+      const handler = new InputHandler(
+        ghostty,
+        container as any,
+        (data) => dataReceived.push(data),
+        () => {
+          bellCalled = true;
+        },
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        {
+          ...trackingMouseConfig,
+          // Zero cell dims → pixelToCell returns null, so the old code would
+          // early-return before clearing the button bit.
+          getCellDimensions: () => ({ width: 0, height: 0 }),
+        }
+      );
+
+      // Force the pressed-button bit by invoking the private handler directly
+      // (mousedown would also early-return on zero dims).
+      (handler as any).mouseButtonsPressed = 0b001;
+
+      document.dispatchEvent(new MouseEvent('mouseup', { button: 0 }));
+      expect((handler as any).mouseButtonsPressed).toBe(0);
+    });
+
+    test('mouseup without a prior press on this instance sends no release', () => {
+      // Simulates a second terminal on the same page: the mousedown happened
+      // in another InputHandler (or outside any terminal), so this instance
+      // never set a bit in mouseButtonsPressed. The document-level mouseup
+      // must not forward a spurious release to this PTY.
+      const handler = new InputHandler(
+        ghostty,
+        container as any,
+        (data) => dataReceived.push(data),
+        () => {
+          bellCalled = true;
+        },
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        trackingMouseConfig
+      );
+
+      expect((handler as any).mouseButtonsPressed).toBe(0);
+      document.dispatchEvent(new MouseEvent('mouseup', { button: 0, clientX: 5, clientY: 10 }));
+      expect(dataReceived.length).toBe(0);
+    });
+
+    test('window blur clears all pressed-button state', () => {
+      const handler = new InputHandler(
+        ghostty,
+        container as any,
+        (data) => dataReceived.push(data),
+        () => {
+          bellCalled = true;
+        },
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        trackingMouseConfig
+      );
+
+      (handler as any).mouseButtonsPressed = 0b101; // left + right held
+
+      window.dispatchEvent(new Event('blur'));
+      expect((handler as any).mouseButtonsPressed).toBe(0);
+    });
+
+    test('dispose removes the document mouseup and window blur listeners', () => {
+      const handler = new InputHandler(
+        ghostty,
+        container as any,
+        (data) => dataReceived.push(data),
+        () => {
+          bellCalled = true;
+        },
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        undefined,
+        trackingMouseConfig
+      );
+
+      handler.dispose();
+
+      // After dispose, both listeners should be detached. Dispatching must
+      // not touch the disposed handler's state.
+      (handler as any).mouseButtonsPressed = 0b010;
+      document.dispatchEvent(new MouseEvent('mouseup', { button: 1 }));
+      window.dispatchEvent(new Event('blur'));
+      expect((handler as any).mouseButtonsPressed).toBe(0b010);
+    });
+  });
+
+  describe('Motion encoding (SGR)', () => {
+    // Mouse tracking config enabling any-motion tracking (mode 1003).
+    const trackingMouseConfig = {
+      hasMouseTracking: () => true,
+      hasSgrMouseMode: () => true,
+      getCellDimensions: () => ({ width: 10, height: 20 }),
+      getCanvasOffset: () => ({ left: 0, top: 0 }),
+    };
+
+    test('no-button motion encodes as 35 (base 3 + motion flag 32)', () => {
+      // In xterm SGR, the low 2 bits of the button field hold the button
+      // (0/1/2 for left/middle/right, 3 for "no button"), and bit 5
+      // (value 32) is the motion flag. "Motion with no button held" is
+      // 3 + 32 = 35. Emitting 32 — the old behavior — means "motion with
+      // left button held", and zellij reads every hover as a drag-select,
+      // painting an ever-growing selection rectangle across the canvas.
+      const handler = new InputHandler(
+        ghostty,
+        container as any,
+        (data) => dataReceived.push(data),
+        () => {
+          bellCalled = true;
+        },
+        undefined,
+        undefined,
+        (mode: number) => mode === 1003,
+        undefined,
+        undefined,
+        trackingMouseConfig
+      );
+
+      expect((handler as any).mouseButtonsPressed).toBe(0);
+      container.dispatchEvent(new MouseEvent('mousemove', { clientX: 15, clientY: 10 }));
+      expect(dataReceived.length).toBe(1);
+      expect(dataReceived[0]).toMatch(/^\x1b\[<35;\d+;\d+M$/);
+    });
+
+    test('motion while holding left button still encodes as 32', () => {
+      // Complement to the test above: with left held, base button is 0 and
+      // motion adds 32, giving 32 — matches xterm SGR, preserves the
+      // drag-select path for TUIs that use mode 1002 (button motion).
+      const handler = new InputHandler(
+        ghostty,
+        container as any,
+        (data) => dataReceived.push(data),
+        () => {
+          bellCalled = true;
+        },
+        undefined,
+        undefined,
+        (mode: number) => mode === 1003,
+        undefined,
+        undefined,
+        trackingMouseConfig
+      );
+
+      (handler as any).mouseButtonsPressed = 0b001; // left held
+      dataReceived.length = 0;
+      container.dispatchEvent(new MouseEvent('mousemove', { clientX: 15, clientY: 10 }));
+      const motion = dataReceived.find((d) => d.startsWith('\x1b[<'));
+      expect(motion).toMatch(/^\x1b\[<32;\d+;\d+M$/);
     });
   });
 });

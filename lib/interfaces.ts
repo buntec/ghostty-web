@@ -10,7 +10,7 @@ export interface ITerminalOptions {
   cursorBlink?: boolean; // Default: false
   cursorStyle?: 'block' | 'underline' | 'bar';
   theme?: ITheme;
-  scrollback?: number; // Default: 1000
+  scrollback?: number; // Default: 10000
   fontSize?: number; // Default: 15
   fontFamily?: string; // Default: 'monospace'
   fontWeight?: number; // Default: 400; bold derived as min(fontWeight + 200, 900)
@@ -25,6 +25,10 @@ export interface ITerminalOptions {
   // Phase 1 additions
   convertEol?: boolean; // Convert \n to \r\n (default: false)
   disableStdin?: boolean; // Disable keyboard input (default: false)
+  /** Copy selected text immediately. Explicit copy shortcuts remain active. Default: true. */
+  copyOnSelect?: boolean;
+  /** Handle Cmd+C internally or defer to the browser's native copy event. Default: clipboard. */
+  copyMode?: 'clipboard' | 'native';
 
   // Scrolling options
   smoothScrollDuration?: number; // Duration in ms for smooth scroll animation (default: 100, 0 = instant)

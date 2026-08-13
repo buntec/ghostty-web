@@ -194,6 +194,7 @@ export class InputHandler {
   private mouseupListener: ((e: MouseEvent) => void) | null = null;
   private mousemoveListener: ((e: MouseEvent) => void) | null = null;
   private wheelListener: ((e: WheelEvent) => void) | null = null;
+  private blurListener: (() => void) | null = null;
   private isComposing = false;
   private compositionJustEnded = false; // Block keydown briefly after composition ends
   private pendingKeyAfterComposition: string | null = null; // Key to output after composition
@@ -309,14 +310,25 @@ export class InputHandler {
     this.mousedownListener = this.handleMouseDown.bind(this);
     this.container.addEventListener('mousedown', this.mousedownListener);
 
+    // mouseup is on `document` (not container) so that releases outside the
+    // terminal canvas still clear button state. Without this, a TUI app sees a
+    // press without a matching release if the cursor leaves before the user
+    // lets go, causing stuck-mouse behavior. Matches how SelectionManager and
+    // the Terminal scrollbar already listen.
     this.mouseupListener = this.handleMouseUp.bind(this);
-    this.container.addEventListener('mouseup', this.mouseupListener);
+    document.addEventListener('mouseup', this.mouseupListener);
 
     this.mousemoveListener = this.handleMouseMove.bind(this);
     this.container.addEventListener('mousemove', this.mousemoveListener);
 
     this.wheelListener = this.handleWheel.bind(this);
     this.container.addEventListener('wheel', this.wheelListener, { passive: false });
+
+    // If the window loses focus (e.g. Alt-Tab) while a button is held, the
+    // mouseup event never fires. Reset pressed-button state on blur so TUI
+    // apps don't see a permanently held button after focus returns.
+    this.blurListener = this.handleWindowBlur.bind(this);
+    window.addEventListener('blur', this.blurListener);
   }
 
   /**
@@ -898,20 +910,49 @@ export class InputHandler {
 
   /**
    * Handle mouseup event
+   *
+   * Listens on `document`, so this fires even when the release happens
+   * outside the terminal canvas. Two behaviors flow from that:
+   *
+   *   - Always clear the pressed-button bit before any early return, so
+   *     a release outside the canvas still cleans up local state and
+   *     subsequent motion doesn't look like a drag.
+   *   - Only forward the release to the PTY if this instance previously
+   *     saw the matching press. Otherwise, in a page with multiple
+   *     terminals, every instance would send a spurious release for every
+   *     mouseup anywhere on the document.
    */
   private handleMouseUp(event: MouseEvent): void {
     if (this.isDisposed) return;
+
+    const button = event.button;
+    const wasPressed = (this.mouseButtonsPressed & (1 << button)) !== 0;
+
+    // Clear pressed button first, before any early return, so we never leave
+    // a bit set when the release happens outside canvas bounds or if the
+    // tracking mode changed between press and release.
+    this.mouseButtonsPressed &= ~(1 << button);
+
     if (!this.mouseConfig?.hasMouseTracking()) return;
+
+    // Only report the release if this instance saw the press. Without this,
+    // releases originating in another terminal or outside any terminal
+    // would all fire here once the document-level listener is attached.
+    if (!wasPressed) return;
 
     const cell = this.pixelToCell(event);
     if (!cell) return;
 
-    const button = event.button;
-
-    // Clear pressed button
-    this.mouseButtonsPressed &= ~(1 << button);
-
     this.sendMouseEvent(button, cell.col, cell.row, true, event);
+  }
+
+  /**
+   * Handle window blur — clear all pressed-button state so a held button
+   * doesn't stay flagged as pressed after Alt-Tab or focus loss.
+   */
+  private handleWindowBlur(): void {
+    if (this.isDisposed) return;
+    this.mouseButtonsPressed = 0;
   }
 
   /**
@@ -934,15 +975,22 @@ export class InputHandler {
     const cell = this.pixelToCell(event);
     if (!cell) return;
 
-    // Determine which button to report (or 32 for motion with no button)
-    let button = 32; // Motion flag
+    // Encode motion per xterm SGR convention: the low 2 bits hold the
+    // button (0/1/2 for left/middle/right, 3 for "no button"), and bit 5
+    // (value 32) flags the event as motion. So "motion while holding left"
+    // is 0 + 32 = 32, and "motion with no button held" is 3 + 32 = 35.
+    // Emitting 32 without the `+3` makes TUI apps (zellij, notably) read
+    // every hover as a drag-with-left-button and stay in selection mode.
+    let baseButton: number;
     if (this.mouseButtonsPressed & 1)
-      button += 0; // Left
+      baseButton = 0; // Left
     else if (this.mouseButtonsPressed & 2)
-      button += 1; // Middle
-    else if (this.mouseButtonsPressed & 4) button += 2; // Right
+      baseButton = 1; // Middle
+    else if (this.mouseButtonsPressed & 4)
+      baseButton = 2; // Right
+    else baseButton = 3; // No button held (any-motion mode)
 
-    this.sendMouseEvent(button, cell.col, cell.row, false, event);
+    this.sendMouseEvent(baseButton + 32, cell.col, cell.row, false, event);
   }
 
   /**
@@ -1140,7 +1188,7 @@ export class InputHandler {
     }
 
     if (this.mouseupListener) {
-      this.container.removeEventListener('mouseup', this.mouseupListener);
+      document.removeEventListener('mouseup', this.mouseupListener);
       this.mouseupListener = null;
     }
 
@@ -1152,6 +1200,11 @@ export class InputHandler {
     if (this.wheelListener) {
       this.container.removeEventListener('wheel', this.wheelListener);
       this.wheelListener = null;
+    }
+
+    if (this.blurListener) {
+      window.removeEventListener('blur', this.blurListener);
+      this.blurListener = null;
     }
 
     this.isDisposed = true;

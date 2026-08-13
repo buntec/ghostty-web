@@ -48,6 +48,39 @@ function setSelectionViewportRelative(
   }
 }
 
+function spyOnRendererRender(term: Terminal): {
+  renderArgs: Array<Parameters<NonNullable<Terminal['renderer']>['render']>>;
+  restore: () => void;
+} {
+  const renderer = term.renderer;
+  if (!renderer) {
+    throw new Error('Expected terminal renderer');
+  }
+
+  const originalRender = renderer.render;
+  const renderArgs: Array<Parameters<typeof renderer.render>> = [];
+  renderer.render = ((...args: Parameters<typeof renderer.render>) => {
+    renderArgs.push(args);
+    return originalRender.call(renderer, ...args);
+  }) as typeof renderer.render;
+
+  return {
+    renderArgs,
+    restore: () => {
+      renderer.render = originalRender as typeof renderer.render;
+    },
+  };
+}
+
+function expectEchoRender(
+  term: Terminal,
+  renderArgs: Array<Parameters<NonNullable<Terminal['renderer']>['render']>>
+): void {
+  expect(renderArgs).toHaveLength(1);
+  expect(renderArgs[0][0]).toBe(term.wasmTerm);
+  expect(renderArgs[0][1]).toBe(false);
+}
+
 describe('Terminal', () => {
   let container: HTMLElement;
 
@@ -201,6 +234,12 @@ describe('Terminal', () => {
 
       term.dispose();
     });
+
+    test('exposes direct-WASM integration hooks', async () => {
+      const term = await createIsolatedTerminal();
+      expect(typeof term.requestRender).toBe('function');
+      expect(typeof term.processTerminalResponses).toBe('function');
+    });
   });
 
   describe('Events', () => {
@@ -295,6 +334,68 @@ describe('Terminal', () => {
       term.dispose();
     });
 
+    test('empty public writes preserve a historical viewport', async () => {
+      const term = await createIsolatedTerminal();
+      term.open(container!);
+      (term as any).viewportY = 5;
+
+      term.write('');
+      term.write(new Uint8Array());
+
+      expect(term.getViewportY()).toBe(5);
+      term.dispose();
+    });
+
+    test('active viewport decoding is reused until terminal mutation', async () => {
+      const term = await createIsolatedTerminal();
+      term.open(container!);
+      const wasmTerm = term.wasmTerm as any;
+      const originalPopulateHandle = wasmTerm.populateHandle.bind(wasmTerm);
+      let populateCalls = 0;
+      wasmTerm.populateHandle = (...args: unknown[]) => {
+        populateCalls++;
+        return originalPopulateHandle(...args);
+      };
+
+      term.write('first');
+      wasmTerm.getLine(0);
+      const callsAfterFirstDecode = populateCalls;
+      expect(callsAfterFirstDecode).toBeGreaterThan(0);
+
+      wasmTerm.getLine(1);
+      expect(populateCalls).toBe(callsAfterFirstDecode);
+
+      term.write('second');
+      wasmTerm.getLine(0);
+      expect(populateCalls).toBeGreaterThan(callsAfterFirstDecode);
+
+      term.dispose();
+    });
+
+    test('scrollback row cache is bounded and invalidated by writes', async () => {
+      const term = await createIsolatedTerminal();
+      term.open(container!);
+      const wasmTerm = term.wasmTerm as any;
+      let reads = 0;
+      wasmTerm.readGridLine = () => {
+        reads++;
+        return [];
+      };
+
+      wasmTerm.getScrollbackLine(7);
+      wasmTerm.getScrollbackLine(7);
+      expect(reads).toBe(1);
+
+      term.write('invalidate');
+      wasmTerm.getScrollbackLine(7);
+      expect(reads).toBe(2);
+
+      for (let offset = 0; offset < 300; offset++) wasmTerm.getScrollbackLine(offset);
+      expect(wasmTerm.scrollbackLineCache.size).toBe(256);
+
+      term.dispose();
+    });
+
     test('writeln() adds newline', async () => {
       const term = await createIsolatedTerminal();
       term.open(container!);
@@ -353,6 +454,78 @@ describe('Terminal', () => {
       term.open(container!);
 
       expect(() => term.reset()).not.toThrow();
+
+      term.dispose();
+    });
+
+    test('reset() rebinds selection and mouse mode reads to the new WASM terminal', async () => {
+      const term = await createIsolatedTerminal({ cols: 80, rows: 24 });
+      term.open(container!);
+      term.write('Before reset');
+      term.select(0, 0, 6);
+
+      const internal = term as any;
+      const oldWasmTerm = internal.wasmTerm;
+      const selectionManager = internal.selectionManager;
+      const mouseConfig = internal.inputHandler.mouseConfig;
+      expect(selectionManager.wasmTerm).toBe(oldWasmTerm);
+
+      term.reset();
+
+      const newWasmTerm = internal.wasmTerm;
+      expect(newWasmTerm).not.toBe(oldWasmTerm);
+      expect(selectionManager.wasmTerm).toBe(newWasmTerm);
+      expect(term.hasSelection()).toBe(false);
+
+      let mouseModeReads = 0;
+      const originalHasMouseTracking = newWasmTerm.hasMouseTracking.bind(newWasmTerm);
+      newWasmTerm.hasMouseTracking = () => {
+        mouseModeReads++;
+        return originalHasMouseTracking();
+      };
+      expect(() => mouseConfig.hasMouseTracking()).not.toThrow();
+      expect(mouseModeReads).toBe(1);
+
+      term.write('After reset');
+      term.select(0, 0, 5);
+      expect(term.getSelection()).toBe('After');
+
+      term.dispose();
+    });
+
+    test('native copy mode defers Cmd+C while clipboard mode handles it', async () => {
+      const term = await createIsolatedTerminal({ copyMode: 'native' });
+      term.open(container!);
+
+      const selectionManager = (term as any).selectionManager;
+      let copyRequests = 0;
+      selectionManager.copySelection = () => {
+        copyRequests++;
+        return true;
+      };
+
+      const nativeEvent = new KeyboardEvent('keydown', {
+        code: 'KeyC',
+        key: 'c',
+        metaKey: true,
+        bubbles: true,
+        cancelable: true,
+      });
+      container!.dispatchEvent(nativeEvent);
+      expect(copyRequests).toBe(0);
+      expect(nativeEvent.defaultPrevented).toBe(false);
+
+      term.options.copyMode = 'clipboard';
+      const clipboardEvent = new KeyboardEvent('keydown', {
+        code: 'KeyC',
+        key: 'c',
+        metaKey: true,
+        bubbles: true,
+        cancelable: true,
+      });
+      container!.dispatchEvent(clipboardEvent);
+      expect(copyRequests).toBe(1);
+      expect(clipboardEvent.defaultPrevented).toBe(true);
 
       term.dispose();
     });
@@ -2430,6 +2603,18 @@ describe('Public Mutable Options', () => {
     expect(term.options.scrollback).toBe(5000);
   });
 
+  test('options expose default values when none are provided', async () => {
+    const term = await createIsolatedTerminal();
+    try {
+      expect(term.options).toBeDefined();
+      expect(term.options.cols).toBe(80);
+      expect(term.options.rows).toBe(24);
+      expect(term.options.scrollback).toBe(10000);
+    } finally {
+      term.dispose();
+    }
+  });
+
   test('options can be mutated at runtime', async () => {
     const term = await createIsolatedTerminal();
     expect(term.options.disableStdin).toBe(false);
@@ -3005,6 +3190,172 @@ describe('Write Behavior', () => {
     expect(callbackOrder).toEqual([1, 2, 3]);
 
     term.dispose();
+  });
+});
+
+// ==========================================================================
+// xterm.js Compatibility: Echo Latency Optimization
+// ==========================================================================
+
+describe('Echo Latency Optimization', () => {
+  let container: HTMLElement | null = null;
+
+  beforeEach(async () => {
+    if (typeof document !== 'undefined') {
+      container = document.createElement('div');
+      document.body.appendChild(container);
+    }
+  });
+
+  afterEach(() => {
+    if (container && container.parentNode) {
+      container.parentNode.removeChild(container);
+      container = null;
+    }
+  });
+
+  test('renders synchronously for the first write after user input', async () => {
+    if (!container) return;
+
+    const term = await createIsolatedTerminal({ cols: 80, rows: 24 });
+    term.open(container);
+    const { renderArgs, restore } = spyOnRendererRender(term);
+
+    try {
+      term.input('x', true);
+      expect(renderArgs).toHaveLength(0);
+
+      term.write('x');
+      expectEchoRender(term, renderArgs);
+    } finally {
+      restore();
+      term.dispose();
+    }
+  });
+
+  test('does not synchronously render subsequent output without another user input', async () => {
+    if (!container) return;
+
+    const term = await createIsolatedTerminal({ cols: 80, rows: 24 });
+    term.open(container);
+    const { renderArgs, restore } = spyOnRendererRender(term);
+
+    try {
+      term.input('x', true);
+      term.write('x');
+      expectEchoRender(term, renderArgs);
+
+      term.write('bulk output');
+      expect(renderArgs).toHaveLength(1);
+    } finally {
+      restore();
+      term.dispose();
+    }
+  });
+
+  test('does not synchronously render after programmatic input', async () => {
+    if (!container) return;
+
+    const term = await createIsolatedTerminal({ cols: 80, rows: 24 });
+    term.open(container);
+    const { renderArgs, restore } = spyOnRendererRender(term);
+
+    try {
+      term.input('x', false);
+      expect(renderArgs).toHaveLength(0);
+
+      term.write('x');
+      expect(renderArgs).toHaveLength(0);
+    } finally {
+      restore();
+      term.dispose();
+    }
+  });
+
+  test('renders synchronously for the first write after paste', async () => {
+    if (!container) return;
+
+    const term = await createIsolatedTerminal({ cols: 80, rows: 24 });
+    term.open(container);
+    const { renderArgs, restore } = spyOnRendererRender(term);
+
+    try {
+      term.paste('hello');
+      expect(renderArgs).toHaveLength(0);
+
+      term.write('hello');
+      expectEchoRender(term, renderArgs);
+    } finally {
+      restore();
+      term.dispose();
+    }
+  });
+
+  test('does not mark echo when stdin is disabled', async () => {
+    if (!container) return;
+
+    const term = await createIsolatedTerminal({ cols: 80, rows: 24, disableStdin: true });
+    term.open(container);
+    const { renderArgs, restore } = spyOnRendererRender(term);
+
+    try {
+      term.input('x', true);
+      term.paste('hello');
+      term.write('xhello');
+
+      expect(renderArgs).toHaveLength(0);
+    } finally {
+      restore();
+      term.dispose();
+    }
+  });
+
+  test('renders synchronously for the first write after keyboard input', async () => {
+    if (!container) return;
+
+    const term = await createIsolatedTerminal({ cols: 80, rows: 24 });
+    term.open(container);
+    const { renderArgs, restore } = spyOnRendererRender(term);
+    const receivedData: string[] = [];
+    term.onData((data) => receivedData.push(data));
+
+    try {
+      const keyEvent = new KeyboardEvent('keydown', {
+        key: 'a',
+        code: 'KeyA',
+        keyCode: 65,
+        bubbles: true,
+        cancelable: true,
+      });
+      container.dispatchEvent(keyEvent);
+
+      expect(receivedData.length).toBeGreaterThan(0);
+      term.write('a');
+      expectEchoRender(term, renderArgs);
+    } finally {
+      restore();
+      term.dispose();
+    }
+  });
+
+  test('marks echo before firing synchronous onData listeners', async () => {
+    if (!container) return;
+
+    const term = await createIsolatedTerminal({ cols: 80, rows: 24 });
+    term.open(container);
+    term.onData((data) => term.write(data));
+    const { renderArgs, restore } = spyOnRendererRender(term);
+
+    try {
+      term.input('z', true);
+      expectEchoRender(term, renderArgs);
+
+      term.write('bulk output');
+      expect(renderArgs).toHaveLength(1);
+    } finally {
+      restore();
+      term.dispose();
+    }
   });
 });
 

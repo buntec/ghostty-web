@@ -125,6 +125,23 @@ export class SelectionManager {
   // ==========================================================================
 
   /**
+   * Rebind selection reads after Terminal.reset() replaces the WASM terminal.
+   * The SelectionManager and its DOM listeners outlive that replacement.
+   */
+  setWasmTerminal(wasmTerm: GhosttyTerminal): void {
+    const hadSelection = this.selectionStart !== null && this.selectionEnd !== null;
+    this.stopAutoScroll();
+    this.wasmTerm = wasmTerm;
+    this.selectionStart = null;
+    this.selectionEnd = null;
+    this.isSelecting = false;
+    this.dragThresholdMet = false;
+    this.mouseDownTarget = null;
+    this.dirtySelectionRows.clear();
+    if (hadSelection) this.selectionChangedEmitter.fire();
+  }
+
+  /**
    * Get the selected text as a string
    */
   getSelection(): string {
@@ -222,6 +239,13 @@ export class SelectionManager {
     if (this.isSelecting && !this.dragThresholdMet) return false;
 
     return true;
+  }
+
+  private copySelectionAutomatically(): void {
+    if (!this.terminal.options.copyOnSelect) return;
+
+    const text = this.getSelection();
+    if (text) this.copyToClipboard(text);
   }
 
   /**
@@ -631,11 +655,8 @@ export class SelectionManager {
         }
 
         if (this.hasSelection()) {
-          const text = this.getSelection();
-          if (text) {
-            this.copyToClipboard(text);
-            this.selectionChangedEmitter.fire();
-          }
+          this.copySelectionAutomatically();
+          this.selectionChangedEmitter.fire();
         }
       }
     };
@@ -656,11 +677,8 @@ export class SelectionManager {
           this.selectionEnd = { col: word.endCol, absoluteRow };
           this.requestRender();
 
-          const text = this.getSelection();
-          if (text) {
-            this.copyToClipboard(text);
-            this.selectionChangedEmitter.fire();
-          }
+          this.copySelectionAutomatically();
+          this.selectionChangedEmitter.fire();
         }
       } else if (e.detail >= 3) {
         // Triple-click (or more) - select line content (like native Ghostty)
@@ -697,11 +715,8 @@ export class SelectionManager {
           this.selectionEnd = { col: endCol, absoluteRow };
           this.requestRender();
 
-          const text = this.getSelection();
-          if (text) {
-            this.copyToClipboard(text);
-            this.selectionChangedEmitter.fire();
-          }
+          this.copySelectionAutomatically();
+          this.selectionChangedEmitter.fire();
         }
       }
     };
@@ -1104,10 +1119,6 @@ export class SelectionManager {
    * Request a render update (triggers selection overlay redraw)
    */
   private requestRender(): void {
-    // The render loop will automatically pick up the new selection state
-    // and redraw the affected lines. This happens at 60fps.
-    //
-    // Note: When clearSelection() is called, it adds dirty rows to dirtySelectionRows
-    // which the renderer can use to know which lines to redraw.
+    this.terminal.requestRender();
   }
 }
